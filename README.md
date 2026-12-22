@@ -53,11 +53,14 @@ npx loomor build . --out dist
 
 ## Packages
 
-| Package | What it does |
-|---|---|
-| `loomor` | the framework: compiler, runtime and CLI |
-| `create-loomor` | scaffolds a runnable project — `npx create-loomor my-app` |
-| `create-loomor-package` | scaffolds a publishable island package — `npm create loomor-package my-island` |
+| Package | Version | What it does |
+|---|---|---|
+| `loomor` | `0.5.1` | the framework: compiler, runtime and CLI |
+| `create-loomor` | `0.5.1` | scaffolds a runnable project — `npx create-loomor my-app` |
+| `create-loomor-package` | `0.5.2` | scaffolds a publishable island package — `npm create loomor-package my-island` |
+
+All three packages are on npm. `create-loomor` writes a project that depends on
+`loomor@^0.5.1`, and `create-loomor-package` writes a package that declares `api: 2`.
 
 ## Documentation
 
