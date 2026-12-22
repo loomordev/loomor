@@ -1,6 +1,6 @@
 {
   "name": "create-loomor",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Scaffold a runnable Loomor project — `npx create-loomor my-app`.",
   "type": "module",
   "bin": {
@@ -9,10 +9,11 @@
   "files": [
     "index.js",
     "template/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "test": "cd ../.. && node --test harness/conformance/create-loomor.test.js"
@@ -25,5 +26,14 @@
     "island-architecture"
   ],
   "author": "Loomor Team",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loomordev/loomor.git",
+    "directory": "framework/create-loomor"
+  },
+  "bugs": {
+    "url": "https://github.com/loomordev/loomor/issues"
+  },
+  "homepage": "https://github.com/loomordev/loomor#readme"
 }

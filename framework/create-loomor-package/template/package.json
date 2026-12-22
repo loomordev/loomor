@@ -17,7 +17,7 @@
   ],
   "scripts": {
     "preview": "npm --prefix preview install --no-audit --no-fund && npm --prefix preview run dev",
-    "doctor": "npm --prefix preview exec -- loomor doctor ."
+    "doctor": "npm --prefix preview run doctor"
   },
   "peerDependencies": {
     "loomor": "__LOOMOR_PEER__"

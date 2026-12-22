@@ -37,7 +37,7 @@ const VERSION = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8
 const TEXT_EXTENSIONS = new Set(['.json', '.js', '.mjs', '.html', '.css', '.md', '.txt', '.loomor'])
 
 /** The framework version a new package's preview pins when no local build is named. */
-const DEFAULT_LOOMOR_SPEC = '^0.5.0'
+const DEFAULT_LOOMOR_SPEC = '^0.5.1'
 
 const USAGE = `
 create-loomor-package ${VERSION}
@@ -207,7 +207,9 @@ function copyTree(from, to, replacements) {
       copyTree(source, target, replacements)
       continue
     }
-    if (!TEXT_EXTENSIONS.has(extensionOf(entry.name))) {
+    // `LICENSE` has no extension, so it needs its own check or the placeholders
+    // (`__YEAR__`, `__PACKAGE_NAME__`) would ship unchanged.
+    if (entry.name !== 'LICENSE' && !TEXT_EXTENSIONS.has(extensionOf(entry.name))) {
       copyFileSync(source, target)
       continue
     }
