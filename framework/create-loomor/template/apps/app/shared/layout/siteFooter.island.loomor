@@ -1,0 +1,60 @@
+<Island name="siteFooter">
+  <Template>
+    <Fragment>
+<div class="mx-auto w-full max-w-6xl px-5 pb-7 pt-14 sm:px-6">
+  <div class="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div>
+      <a class="flex items-center gap-3" href="/" aria-label="Loomor — home">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-accent to-aqua text-white shadow-lg shadow-accent/30" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M11 8v13h9"/><circle cx="23" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="flex flex-col text-[15px] font-extrabold leading-tight">
+          Loomor
+          <small class="text-[10px] font-semibold text-dim">SSR-first island architecture</small>
+        </span>
+      </a>
+      <p class="mt-4 max-w-xs text-[12.5px] leading-relaxed text-muted">
+        Render the page on the server and hand only the interactive parts to the
+        browser. HTML first, JavaScript exactly where it earns its keep.
+      </p>
+      <span class="mt-1 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-muted">
+        <i class="h-1.5 w-1.5 rounded-full bg-ok"></i> v0.5.0
+      </span>
+    </div>
+
+    <div>
+      <h3 class="mb-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-dim">Product</h3>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/features">Features</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/motion">Motion DSL</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/docs">Documentation</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/about">Roadmap</a>
+    </div>
+
+    <div>
+      <h3 class="mb-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-dim">Start</h3>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/docs">Install</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/docs">Project structure</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/docs">Commands</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/features">Islands and bridges</a>
+    </div>
+
+    <div>
+      <h3 class="mb-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-dim">Community</h3>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/about">About Loomor</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="https://loomor.dev">loomor.dev</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/about">Design principles</a>
+      <a class="block py-1 text-[13px] text-muted transition hover:text-ink" href="/system/not-found">404 example</a>
+    </div>
+  </div>
+
+  <div class="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[11.5px] text-dim">
+    <span>© 2026 Loomor — this site is itself built with Loomor.</span>
+    <span class="font-mono text-[10.5px]">SSR-first · Islands · Motion DSL</span>
+  </div>
+</div>
+    </Fragment>
+  </Template>
+  <Script>
+  defineIsland({ props: {} })
+  </Script>
+</Island>

@@ -1,0 +1,21 @@
+{
+  "name": "__PACKAGE_NAME__-preview",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Loomor project that mounts this package, so the island can be seen — and its contract checked — before publishing.",
+  "scripts": {
+    "dev": "loomor dev .",
+    "doctor": "loomor doctor .",
+    "build": "loomor build ."
+  },
+  "dependencies": {
+    "__PACKAGE_NAME__": "file:..",
+    "loomor": "__LOOMOR_DEP__"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/node": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

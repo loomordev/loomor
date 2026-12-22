@@ -1,0 +1,35 @@
+<Island name="siteHeader">
+  <Template>
+    <Fragment>
+<div class="mx-auto flex min-h-[72px] w-full max-w-6xl items-center gap-6 px-5 sm:px-6">
+  <a class="flex shrink-0 items-center gap-3" href="/" aria-label="Loomor — home">
+    <span class="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-accent to-aqua text-white shadow-lg shadow-accent/30" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M11 8v13h9"/><circle cx="23" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="flex flex-col text-[15px] font-extrabold leading-tight">
+      Loomor
+      <small class="text-[10px] font-semibold text-dim">SSR-first island architecture</small>
+    </span>
+  </a>
+
+  <nav class="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Main">
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/">Home</a>
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/features">Features</a>
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/motion">Motion DSL</a>
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/sandbox">Sandbox</a>
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/docs">Docs</a>
+    <a class="rounded-full px-3 py-2 text-[13.5px] font-semibold text-muted transition hover:bg-surface hover:text-ink" href="/about">About</a>
+  </nav>
+
+  <div class="ml-auto flex items-center gap-2.5">
+    <div data-loomor-island="ThemeToggle"></div>
+    <a class="hidden items-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5 sm:inline-flex" href="/docs">Get started</a>
+    <div data-loomor-island="SiteNav"></div>
+  </div>
+</div>
+    </Fragment>
+  </Template>
+  <Script>
+  defineIsland({ props: {} })
+  </Script>
+</Island>

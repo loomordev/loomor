@@ -1,0 +1,29 @@
+{
+  "name": "create-loomor-package",
+  "version": "0.5.0",
+  "description": "Scaffold a publishable Loomor island package — `npm create loomor-package my-island`.",
+  "type": "module",
+  "bin": {
+    "create-loomor-package": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "template/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "cd ../.. && node --test harness/conformance/create-loomor-package.test.js"
+  },
+  "keywords": [
+    "loomor",
+    "create",
+    "scaffold",
+    "island",
+    "package"
+  ],
+  "author": "Loomor Team",
+  "license": "MIT"
+}

@@ -1,0 +1,113 @@
+(* Loomor LDT Grammar — normative EBNF. ISO-EBNF style.
+  *)
+
+(* ===== PART 1: FILES ===== *)
+
+island_file    = '<Island>' , template , [ script ] , [ style ] , '</Island>' ;
+cabin_file     = '<Cabin>'  , template , [ script ] , '</Cabin>' ;
+template       = '<Template>' , { node } , '</Template>' ;
+script         = '<Script>' , ? javascript/typescript text ? , '</Script>' ;
+style          = '<Style>'   , ? css text (scoped, no @import) ? , '</Style>' ;
+
+(* ===== PART 2: TEMPLATE NODES (closed catalog, 26 tags;
+   the four Motion tags are; <Form>/<Field> are;
+   <Const> is) ===== *)
+
+node           = element | interpolation ;
+interpolation  = '{{' , expression , '}}' ;
+
+element        = standard_html_element | ldt_element ;
+standard_html_element = '<' , html_tag , { attribute } , '>' , { node } , '</' , html_tag , '>' ;
+
+ldt_element    = if_node | for_node | show_node | switch_node | await_node
+               | portal_node | client_only_node | image_node | boundary_node
+               | sandbox_node | text_node | html_node | fragment_node
+               | slot_node | motion_node | form_node | field_node | const_node ;
+
+if_node        = '<If cond="' , expression , '">' , { node } , '</If>' ;
+for_node       = '<For each="' , expression , '" as="' , ident , '" key="' , item_field , '">' , { node } , '</For>' ;
+show_node      = '<Show when="' , expression , '">' , { node } , '</Show>' ;
+switch_node    = '<Switch value="' , expression , '">' , { case_node } , [ default_node ] , '</Switch>' ;
+case_node      = '<Case match="' , literal , '">' , { node } , '</Case>' ;
+default_node   = '<Default>' , { node } , '</Default>' ;
+await_node     = '<Await src="' , expression , '">' , { await_variant } , '</Await>' ;
+await_variant  = '<Template #' , ( 'pending' | 'fulfilled' | 'rejected' ) , '>' , { node } , '</Template>' ;
+portal_node    = '<Portal to="' , css_selector , '">' , { node } , '</Portal>' ;   (* MUST NOT contain islands *)
+client_only_node= '<ClientOnly>' , { node } , '</ClientOnly>' ;                    (* MUST NOT contain Island/Cabin *)
+image_node     = '<Image' , { image_attr } , '>' ;
+boundary_node  = '<ErrorBoundary name="' , ident , '">' , { node } , fallback_template , '</ErrorBoundary>' ;
+fallback_template = '<Template #fallback>' , { node } , '</Template>' ;
+sandbox_node   = '<Sandbox name="' , ident , '" profile="' , sandbox_profile , '"' , [ ' lazy="true"' ] , [ ' props=' , json_literal ] , '>' , { node } , '</Sandbox>' ;
+sandbox_profile = 'chart' | 'editor' | 'game' | 'animation' | 'generic' ;
+text_node      = '<Text>' , interpolation , '</Text>' ;
+html_node      = '<Html>' , interpolation , '</Html>' ;
+fragment_node  = '<Fragment>' , { node } , '</Fragment>' ;
+slot_node      = '<Slot' , [ ' name="' , ident , '"' ] , '/>' ;                    (* nesting Slot inside Slot forbidden *)
+
+(* Forms: DEFAULTS, not elements — both lower onto the platform's
+   own <form>/<input>, so every platform property (implicit submission, constraint
+   validation, autofill, FormData) is inherited rather than re-earned. *)
+form_node      = '<Form' , ( ' submit="' , ident , '"' | ' native' )
+               , [ ' name="' , ident , '"' ] , { attribute } , '>' , { node } , '</Form>' ;
+field_node     = '<Field name="' , ident , '"' , { field_attr } , [ '/' ] , '>' ;
+field_attr     = ' type="' , ident , '"' | ' label="' , text , '"'
+               | ' state="' , dotted_ident , '"' | ' write="' , event_expression , '"'
+               | attribute ;
+
+(* <Const>: a name for an expression at its point of use. A compile-time
+   alias — it produces no node and no anchor, is read by the rest of its container, and
+   carries exactly two attributes. `expr` is one BARE expression (never `{{ … }}`): the
+   value keeps its type, and the attribute list is closed, so an extra attribute is an
+   error rather than a silent ignore. Mutability is deliberately not here (`<Let>` is
+   not part of the grammar: a writable binding needs a write channel and an SSR story). *)
+const_node     = '<Const name="' , ident , '" expr="' , expression , '" />' ;
+
+(* Motion DSL. `target` is REQUIRED; steps live only inside Motion and
+   Motion may not sit under control flow. All attribute values are compile-time
+   data (no expressions): the compiler resolves the timeline to absolute times. *)
+motion_node    = '<Motion' , [ ' id="' , ident , '"' ] , ' target="' , css_selector , '"'
+               , [ ' when="' , motion_trigger , '"' ]
+               , [ ' scope="' , ( 'island' | 'global' ) , '"' ]
+               , [ ' mode="' , ( 'sequence' | 'parallel' ) , '"' ]
+               , [ ' strategy="' , ( 'run' | 'skip' ) , '"' ]
+               , [ ' easing="' , easing , '"' ] , '>' , { motion_block } , '</Motion>' ;
+motion_block   = animate_node | sequence_node | parallel_node ;
+animate_node   = '<Animate property="' , motion_property , '"'
+               , [ ' from="' , motion_value , '"' ] , ' to="' , motion_value , '"'
+               , ' duration="' , time , '"' , [ ' delay="' , time , '"' ]
+               , [ ' easing="' , easing , '"' ] , '/>' ;
+sequence_node  = '<Sequence>' , { motion_block } , '</Sequence>' ;
+parallel_node  = '<Parallel>' , { motion_block } , '</Parallel>' ;
+time           = ( number , 'ms' ) | ( number , 's' ) ;                             (* finite, non-negative *)
+easing         = 'linear' | 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'cubic-bezier(...)' ;
+motion_property= ? CSS property from, transform.<part>, or a '--' custom property ?;
+motion_value   = ? static CSS value: number, number+unit, percentage, colour, or keyword ? ;
+motion_trigger = ? static expression over state.<path> and bridge.<name>.<key> only ? ;
+number         = ? finite decimal number ? ;
+
+(* FORBIDDEN by validation: any island_or_cabin node inside template,
+   any ldt_element inside for_node that is an island_or_cabin. *)
+island_or_cabin = '<Island' | '<Cabin' ;
+
+(* ===== PART 3: ATTRIBUTES & EVENTS ===== *)
+
+attribute      = static_attr | bound_attr | event_attr | host_attr ;
+static_attr    = attr_name , '="' , literal , '"' ;
+bound_attr     = ':' , attr_name , '="' , expression , '"' ;        (* JSX-style braces are FORBIDDEN *)
+event_attr     = '@' , event_name , [ '.' , event_modifier ] , '="' , handler_ref , '"' ;
+event_name     = 'click' | 'input' | 'change' | 'submit' | 'keydown' | ? platform event ? ;
+event_modifier = 'prevent' | 'stop' ;
+host_attr      = 'data-loomor-host="', ident, '"';              (* Host Slot declaration *)
+handler_ref    = ident , [ '(' , [ argument_list ] , ')' ] ;
+
+(* ===== PART 4: EXPRESSIONS ===== *)
+
+expression     = simple_expr | bridge_expr ;
+simple_expr    = ? JS expression over: state keys (bare, no `state.` prefix),
+                   ctx.props.*, computed, literals, operators ? ;
+bridge_expr    = 'bridge.' , ident , '.' , ident , { '.' , ident } ;   (* TEMPLATE ONLY; compiles to
+                                                                          ctx.bridge('<name>').get('<key>')
+                                                                          and registers subscription *)
+
+(* Usage markers live in .html (pure HTML), NOT in LDT — see and
+   hydration-manifest.schema.json for data-loomor-* attribute contracts. *)

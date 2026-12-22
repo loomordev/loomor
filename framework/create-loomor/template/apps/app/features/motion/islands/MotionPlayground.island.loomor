@@ -1,0 +1,118 @@
+<Island name="MotionPlayground" priority="high">
+  <Template>
+    <div class="grid gap-4 md:grid-cols-3" data-testid="motion-playground">
+      <!-- 1 — Sequence: three cards arrive one after another. -->
+      <section class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[18px]">
+        <h3 class="text-[0.95rem] font-bold">Staggered entrance</h3>
+        <p class="text-xs text-dim">Each card starts 90ms after the one before; two steps per timeline.</p>
+        <div class="grid min-h-[10.5rem] flex-1 place-items-center overflow-hidden rounded-xl border border-dashed border-line bg-page p-4">
+          <If cond="state.cards">
+            <div class="flex w-full flex-col gap-[7px]">
+              <div class="demo-card-a rounded-[10px] border border-line bg-linear-to-br from-accent/20 to-aqua/10 px-3 py-2 text-center text-xs font-bold" data-testid="motion-card-1">Card one</div>
+              <div class="demo-card-b rounded-[10px] border border-line bg-linear-to-br from-accent/20 to-aqua/10 px-3 py-2 text-center text-xs font-bold" data-testid="motion-card-2">Card two</div>
+              <div class="demo-card-c rounded-[10px] border border-line bg-linear-to-br from-accent/20 to-aqua/10 px-3 py-2 text-center text-xs font-bold" data-testid="motion-card-3">Card three</div>
+            </div>
+          </If>
+        </div>
+        <button class="self-start rounded-[10px] border border-line2 px-3.5 py-1.5 text-xs font-bold text-ink transition hover:bg-surface2"
+                type="button" @click="handlers.toggleCards()" data-testid="toggle-cards">
+          {{ state.cards ? 'Hide cards' : 'Show cards' }}
+        </button>
+      </section>
+
+      <!-- 2 — Two targets: backdrop first, then the box. -->
+      <section class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[18px]">
+        <h3 class="text-[0.95rem] font-bold">Modal</h3>
+        <p class="text-xs text-dim">The backdrop fades in, then the content; two independent timelines.</p>
+        <div class="grid min-h-[10.5rem] flex-1 place-items-center overflow-hidden rounded-xl border border-dashed border-line bg-page p-4">
+          <button class="w-full rounded-xl border border-accent/45 bg-accent/12 py-3 text-center text-xs font-bold text-ink"
+                  type="button" @click="handlers.openModal()" data-testid="open-modal">
+            Open the modal
+          </button>
+        </div>
+
+        <If cond="state.modal">
+          <div class="fixed inset-0 z-80 grid place-items-center p-5" role="dialog" aria-modal="true" aria-label="Example modal">
+            <div class="absolute inset-0 bg-[#03040c]/75 backdrop-blur-sm" data-testid="modal-backdrop" @click="handlers.closeModal()"></div>
+            <div class="relative z-10 w-[min(24rem,100%)] rounded-2xl border border-line2 bg-surface p-[22px] shadow-[var(--site-glow)]" data-testid="modal-box">
+              <h3 class="mb-2 text-base font-bold">This modal is an island</h3>
+              <p class="mb-4 text-[13px] leading-relaxed text-muted">
+                Two independent <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">Motion</code>
+                blocks animate two elements. Closing removes the subtree, and
+                teardown is automatic.
+              </p>
+              <button class="w-full rounded-[10px] bg-linear-to-br from-accent to-indigo-500 py-2.5 text-[13px] font-bold text-white"
+                      type="button" @click="handlers.closeModal()" data-testid="close-modal">Close</button>
+            </div>
+          </div>
+        </If>
+      </section>
+
+      <!-- 3 — Parallel: scale, rotate and opacity all start together. -->
+      <section class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[18px]">
+        <h3 class="text-[0.95rem] font-bold">Parallel</h3>
+        <p class="text-xs text-dim">Three properties at once: one timeline, three values.</p>
+        <div class="grid min-h-[10.5rem] flex-1 place-items-center overflow-hidden rounded-xl border border-dashed border-line bg-page p-4">
+          <div class="demo-orb-spin grid h-[76px] w-[76px] place-items-center rounded-[20px] bg-linear-to-br from-accent to-aqua text-2xl shadow-lg shadow-accent/40" data-testid="motion-orb">◎</div>
+        </div>
+        <button class="self-start rounded-[10px] border border-line2 px-3.5 py-1.5 text-xs font-bold text-ink transition hover:bg-surface2"
+                type="button" @click="handlers.spin()" data-testid="spin-orb">
+          {{ state.spin ? 'Spin again' : 'Spin' }}
+        </button>
+      </section>
+
+      <!-- Timeline 1: staggered entrance, one Motion per card. -->
+      <Motion target=".demo-card-a" when="state.cards" easing="ease-out">
+        <Sequence>
+          <Animate property="opacity" from="0" to="1" duration="260ms" />
+          <Animate property="transform.y" from="14px" to="0px" duration="260ms" />
+        </Sequence>
+      </Motion>
+      <Motion target=".demo-card-b" when="state.cards" easing="ease-out">
+        <Sequence>
+          <Animate property="opacity" from="0" to="1" duration="260ms" delay="90ms" />
+          <Animate property="transform.y" from="14px" to="0px" duration="260ms" />
+        </Sequence>
+      </Motion>
+      <Motion target=".demo-card-c" when="state.cards" easing="ease-out">
+        <Sequence>
+          <Animate property="opacity" from="0" to="1" duration="260ms" delay="180ms" />
+          <Animate property="transform.y" from="14px" to="0px" duration="260ms" />
+        </Sequence>
+      </Motion>
+
+      <!-- Timeline 2: modal backdrop then content. -->
+      <Motion target='[data-testid="modal-backdrop"]' when="state.modal" easing="ease-out">
+        <Animate property="opacity" from="0" to="1" duration="180ms" />
+      </Motion>
+      <Motion target='[data-testid="modal-box"]' when="state.modal" easing="ease-out">
+        <Sequence>
+          <Animate property="opacity" from="0" to="1" duration="180ms" delay="80ms" />
+          <Animate property="transform.y" from="40px" to="0px" duration="260ms" />
+        </Sequence>
+      </Motion>
+
+      <!-- Timeline 3: parallel transform showcase. -->
+      <Motion target=".demo-orb-spin" when="state.spin" easing="ease-in-out">
+        <Parallel>
+          <Animate property="transform.scale" from="0.86" to="1" duration="420ms" />
+          <Animate property="transform.rotate" from="0deg" to="360deg" duration="420ms" />
+          <Animate property="opacity" from="0.5" to="1" duration="420ms" />
+        </Parallel>
+      </Motion>
+    </div>
+  </Template>
+  <Script>
+  defineIsland({
+    // Every timeline above is guarded by one of these three values. Turning a
+    // value off removes the subtree and cancels its motions — no manual cleanup.
+    state: { cards: false, modal: false, spin: false },
+    handlers: {
+      toggleCards(c) { c.state.cards = !c.state.cards },
+      openModal(c) { c.state.modal = true },
+      closeModal(c) { c.state.modal = false },
+      spin(c) { c.state.spin = !c.state.spin },
+    },
+  })
+  </Script>
+</Island>

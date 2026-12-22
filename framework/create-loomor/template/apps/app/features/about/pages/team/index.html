@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Meet the team — Loomor</title>
+  <meta name="description" content="A nested page: /about/team lives in the same feature as /about, because both belong to the same route family.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-3xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">About / Team</p>
+          <h1 class="text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold leading-tight">This page is a nested route, not a new feature</h1>
+          <p class="mt-3.5 leading-[1.9] text-muted">
+            Its file is <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">apps/app/features/about/pages/team/index.html</code>.
+            The feature folder is the URL prefix — this one is
+            <code class="font-mono text-[11.5px] text-aqua">about</code> — and
+            <code class="font-mono text-[11.5px] text-aqua">index.html</code> is the route of its own
+            folder, so the page is <code class="font-mono text-[11.5px] text-aqua">/about/team</code>.
+            Only the base feature (<code class="font-mono text-[11.5px] text-aqua">home</code>) skips
+            its prefix: its <code class="font-mono text-[11.5px] text-aqua">index.html</code> is
+            <code class="font-mono text-[11.5px] text-aqua">/</code>.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">One owner per family</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              <code class="font-mono text-[11.5px] text-aqua">/about</code> and
+              <code class="font-mono text-[11.5px] text-aqua">/about/team</code> share the
+              <code class="font-mono text-[11.5px] text-aqua">about</code> feature, so they share
+              its islands, services and entry module.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">Depth is free</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              Add <code class="font-mono text-[11.5px] text-aqua">pages/team/history/index.html</code>
+              and <code class="font-mono text-[11.5px] text-aqua">/about/team/history</code> exists —
+              no route table to edit.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">Islands are already shared</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              Island names are project-wide, so this page can mount any island the parent feature
+              declares, without an import or a declaration.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-9">
+          <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/about">&larr; Back to about</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <script type="module" src="/features/about/about.entry.js"></script>
+</body>
+</html>

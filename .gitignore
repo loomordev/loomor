@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.js.map
+*.d.ts.map
+
+# The VS Code extension compiles to `out/` (tsconfig `outDir`), not `dist/`
+tools/vscode-loomor/out/
+
+# IDE
+.vscode/
+.idea/
+.freebuf/
+.freebuff/
+.agents/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# The local config overlay (`loomor.config.local.*`) is true on ONE machine or deployment, so a
+# project commits `loomor.config.js` and ignores this beside it.
+loomor.config.local.*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Compiled core (TypeScript build output)
+framework/loomor/dist/
+
+# Temporary files — every area keeps its own scratch folder (see README)
+**/temp/*
+!**/temp/.gitkeep
+*.tmp
+*.temp
+*.log
+.cache/
+.dev-logs/
+old/
+screenshots/
+
+# Loomor dev-server build artifacts
+.loomor/
+.loomor-cache
+
+# Workspace build output
+applications/apps/*/dist/
+sites/*/*/dist/
+
+# `loomor pack` artifacts: a front's deployment unit is written, never edited, and it is
+# rebuilt from the tree by the same command (like `dist/`).
+pack/

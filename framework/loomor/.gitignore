@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build output (`npm run build`)
+dist/
+
+# Local files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

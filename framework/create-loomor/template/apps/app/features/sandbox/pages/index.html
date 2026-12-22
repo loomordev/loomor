@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Sandbox — a third-party chart in a capsule | Loomor</title>
+  <meta name="description" content="A real canvas chart drawn inside a Loomor Sandbox: data in through :props, semantic events out through io.onOutput, and a no-JS table underneath.">
+</head>
+<!-- The page declares its own delivery. `ssg` says "this page is
+     the same HTML for every visitor", so the build may freeze it; the islands
+     still hydrate and the capsule still mounts in the browser. -->
+<body data-loomor-mode="ssg" class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main class="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6">
+    <!-- One marker, one attribute. The island's own settings (its priority, its
+         preload trigger) live on its root tag in SandboxChart.island.loomor. -->
+    <div data-loomor-island="SandboxChart"></div>
+
+    <section class="mt-10 grid gap-4 md:grid-cols-2">
+      <article class="rounded-2xl border border-line bg-surface p-5">
+        <h2 class="mb-2 text-sm font-bold">What the capsule guarantees</h2>
+        <ul class="flex flex-col gap-2 text-[13px] leading-6 text-muted">
+          <li>· The library gets a closed shadow root, and the page keeps its own DOM.</li>
+          <li>· Input is data, not a DOM reach-in: <code class="font-mono text-[11.5px] text-aqua">io.input</code> / <code class="font-mono text-[11.5px] text-aqua">:props</code>.</li>
+          <li>· Output is a semantic event the island decides what to do with.</li>
+          <li>· <code class="font-mono text-[11.5px] text-aqua">dispose</code> runs on unmount, so listeners leave with the capsule.</li>
+        </ul>
+      </article>
+
+      <article class="rounded-2xl border border-line bg-surface p-5">
+        <h2 class="mb-2 text-sm font-bold">When NOT to use it</h2>
+        <p class="text-[13px] leading-6 text-muted">
+          If the library renders HTML the server can send, and reacts through plain
+          callbacks, it belongs in a <b class="text-ink">Cabin</b> inside the island — not
+          behind a capsule. Sandbox is for the opaque case: canvas engines, editors
+          and WASM. The rule of thumb is in the docs under
+          <code class="font-mono text-[11.5px] text-aqua">docs/sandbox</code>.
+        </p>
+      </article>
+    </section>
+
+    <p class="mt-8 text-xs text-dim">
+      Next: <a class="font-semibold text-accent hover:underline" href="/motion">Motion DSL</a>
+      · <a class="font-semibold text-accent hover:underline" href="/docs">Quickstart</a>
+    </p>
+  </main>
+
+  <footer class="mt-16 border-t border-line bg-surface" data-loomor-footer="siteFooter"></footer>
+  <!-- The compiler generates this entry from the page's island markers. -->
+  <script type="module" src="/features/sandbox/sandbox.entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<Island name="Counter" priority="high">
+  <Template>
+    <section class="flex flex-wrap items-center gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3.5" data-testid="counter">
+      <span class="text-[12.5px] text-muted">Island counter</span>
+      <strong class="min-w-[2.5ch] text-center font-mono text-xl text-aqua" data-testid="count">{{ state.count }}</strong>
+      <button type="button" @click="handlers.increment()"
+              class="rounded-[10px] bg-linear-to-br from-accent to-indigo-500 px-3.5 py-1.5 text-[12.5px] font-bold text-white"
+              data-testid="increment">+1</button>
+      <button type="button" @click="handlers.reset()"
+              class="rounded-[10px] border border-line2 px-3.5 py-1.5 text-[12.5px] font-bold text-muted transition hover:bg-surface2"
+              data-testid="reset">Reset</button>
+    </section>
+  </Template>
+  <Script>
+  defineIsland({
+    // Island-local UI state: no bridge, no global store. A value another island
+    // must see belongs in a bridge under apps/app/shared/bridges.
+    state: { count: 0 },
+    handlers: {
+      increment(c) { c.state.count++ },
+      reset(c) { c.state.count = 0 },
+    },
+  })
+  </Script>
+</Island>

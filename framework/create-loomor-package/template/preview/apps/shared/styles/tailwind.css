@@ -1,0 +1,9 @@
+/* The preview's one stylesheet. Tailwind v4 is configured here — there is
+   no tailwind.config.js.
+
+   The package's `loomor` folder is added to the scanner by the framework itself
+so the island's utility classes compile without an `@source`
+   line pointing at node_modules. `@source` below covers the preview's own page. */
+@import "tailwindcss";
+
+@source "../../features";

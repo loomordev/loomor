@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Quickstart — Loomor</title>
+  <meta name="description" content="From zero to your first page and island: scaffold, install, run, and build the static output.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Quickstart</p>
+          <h1 class="text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold leading-tight">Zero to your first page in four steps</h1>
+          <p class="mt-3.5 leading-[1.9] text-muted">
+            This is the project you are looking at right now — no hidden steps.
+            Run each command in your own terminal.
+          </p>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-4">
+          <article class="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[2.6rem_1fr]">
+            <span class="grid h-[2.6rem] w-[2.6rem] place-items-center rounded-xl bg-linear-to-br from-accent/30 to-aqua/15 font-mono font-bold">1</span>
+            <div>
+              <h3 class="mb-1 font-bold">Scaffold the project</h3>
+              <p class="mb-3 text-[13px] leading-relaxed text-muted">The scaffold writes a complete tree: pages, islands, a bridge, shared layouts and scripts.</p>
+              <div class="flex items-center gap-2 rounded-xl border border-line bg-page p-1.5 pl-4">
+                <code class="min-w-0 flex-1 overflow-auto font-mono text-[12.5px]" dir="ltr">npx create-loomor my-app</code>
+                <div data-loomor-island="CopyButton"
+                     data-loomor-props='{"command":"npx create-loomor my-app"}'></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[2.6rem_1fr]">
+            <span class="grid h-[2.6rem] w-[2.6rem] place-items-center rounded-xl bg-linear-to-br from-accent/30 to-aqua/15 font-mono font-bold">2</span>
+            <div>
+              <h3 class="mb-1 font-bold">Install dependencies</h3>
+              <p class="mb-3 text-[13px] leading-relaxed text-muted">Required only if you did not scaffold with <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">--install</code>. Tailwind ships with the template.</p>
+              <div class="flex items-center gap-2 rounded-xl border border-line bg-page p-1.5 pl-4">
+                <code class="min-w-0 flex-1 overflow-auto font-mono text-[12.5px]" dir="ltr">cd my-app &amp;&amp; npm install</code>
+                <div data-loomor-island="CopyButton"
+                     data-loomor-props='{"command":"cd my-app && npm install"}'></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[2.6rem_1fr]">
+            <span class="grid h-[2.6rem] w-[2.6rem] place-items-center rounded-xl bg-linear-to-br from-accent/30 to-aqua/15 font-mono font-bold">3</span>
+            <div>
+              <h3 class="mb-1 font-bold">Start the dev server</h3>
+              <p class="mb-3 text-[13px] leading-relaxed text-muted">Pages come from the tree and Tailwind is compiled at boot; an edit shows up without a build.</p>
+              <div class="flex items-center gap-2 rounded-xl border border-line bg-page p-1.5 pl-4">
+                <code class="min-w-0 flex-1 overflow-auto font-mono text-[12.5px]" dir="ltr">npm run dev</code>
+                <div data-loomor-island="CopyButton"
+                     data-loomor-props='{"command":"npm run dev"}'></div>
+              </div>
+              <p class="mt-4"><span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">http://localhost:4400</span></p>
+            </div>
+          </article>
+
+          <article class="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[2.6rem_1fr]">
+            <span class="grid h-[2.6rem] w-[2.6rem] place-items-center rounded-xl bg-linear-to-br from-accent/30 to-aqua/15 font-mono font-bold">4</span>
+            <div>
+              <h3 class="mb-1 font-bold">Build and ship</h3>
+              <p class="mb-3 text-[13px] leading-relaxed text-muted">
+                <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">build</code>
+                prerenders every static route and writes the compiled stylesheet next to it;
+                <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">serve</code>
+                delivers the same pages with ISR and APIs.
+              </p>
+              <div class="flex items-center gap-2 rounded-xl border border-line bg-page p-1.5 pl-4">
+                <code class="min-w-0 flex-1 overflow-auto font-mono text-[12.5px]" dir="ltr">npm run build</code>
+                <div data-loomor-island="CopyButton"
+                     data-loomor-props='{"command":"npm run build"}'></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Project tree</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Everything the compiler needs lives in the tree</h2>
+          <p class="mt-3 mb-4 text-[13.5px] leading-[1.9] text-muted">
+            A page is any <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.html</code>
+            under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">pages/</code>.
+            An island is any <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">*.island.loomor</code>
+            under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">islands/</code>.
+            A bridge is any <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.bridge.js</code>
+            under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">shared/bridges/</code>.
+            Nothing registers them by hand.
+          </p>
+          <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Artifacts:</b> <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.loomor/</code> is generated and never committed.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Generated entry:</b> a page asks for <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">/features/&lt;feature&gt;/&lt;feature&gt;.entry.js</code> and the compiler builds it from the manifest.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Layouts:</b> header and footer are declared once under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">shared/layout/</code>.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Styles:</b> the Tailwind entry is <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">shared/styles/tailwind.css</code>, configured inside the CSS file itself.</li>
+          </ul>
+        </div>
+
+        <pre class="overflow-auto rounded-2xl border border-line bg-[#07081a] p-4 text-left font-mono text-[12.5px] leading-[1.8] text-slate-200" dir="ltr"><code>my-app/
+├── loomor.config.js
+├── package.json
+└── apps/
+    └── app/                       # the audience app: its pages, its shell
+        ├── public/favicon.svg     # this front's static folder, served at `/`
+        ├── features/
+        │   ├── home/
+        │   │   ├── pages/index.html
+        │   │   └── islands/Counter.island.loomor
+        │   ├── motion/
+        │   │   ├── pages/index.html
+        │   │   └── islands/MotionPlayground.island.loomor
+        │   └── ...
+        └── shared/                # this tree's shell: layout, islands, bridges, styles
+            ├── bridges/site.bridge.js
+            ├── styles/tailwind.css
+            └── layout/
+                ├── siteHead.island.loomor
+                ├── siteHeader.island.loomor
+                └── siteFooter.island.loomor</code></pre>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Commands</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Four commands, each one contract</h2>
+        </div>
+        <div class="mt-7 overflow-hidden rounded-2xl border border-line">
+          <table class="w-full border-collapse text-[12.5px]">
+            <thead class="bg-surface2 text-left text-[11.5px] font-bold text-dim">
+              <tr><th class="border-b border-line px-4 py-3">Command</th><th class="border-b border-line px-4 py-3">Job</th></tr>
+            </thead>
+            <tbody class="text-muted">
+              <tr><td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">npm run dev</code></td><td class="border-b border-line px-4 py-3">Dev server from the tree, with Tailwind compiled at boot</td></tr>
+              <tr><td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">npm run build</code></td><td class="border-b border-line px-4 py-3">Prerender static routes into <code class="font-mono text-[11.5px] text-aqua">dist/</code> and write <code class="font-mono text-[11.5px] text-aqua">dist/css/tailwind.css</code></td></tr>
+              <tr><td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">npm run serve</code></td><td class="border-b border-line px-4 py-3">SSR, ISR and feature API routes from the same model dev sees</td></tr>
+              <tr><td class="px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">npm run doctor</code></td><td class="px-4 py-3">Scan, wiring, island compilation and data-home checks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Next step</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Where to go from here</h2>
+        </div>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">A new page</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">Add <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">pages/pricing.html</code> to a feature; the <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">/pricing</code> route exists by itself.</p>
+            <p class="mt-4"><a class="inline-flex items-center justify-center rounded-full border border-line2 px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-surface" href="/features">Feature structure</a></p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">A new island</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">Add <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">islands/SearchBox.island.loomor</code> and mark it on a page.</p>
+            <p class="mt-4"><a class="inline-flex items-center justify-center rounded-full border border-line2 px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-surface" href="/motion">Practice with Motion</a></p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="mb-2 font-bold">A new bridge</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">When two islands need the same value, create one bridge under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">shared/bridges/</code>.</p>
+            <p class="mt-4"><a class="inline-flex items-center justify-center rounded-full border border-line2 px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-surface" href="/about">Design principles</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <script type="module" src="/features/docs/docs.entry.js"></script>
+</body>
+</html>

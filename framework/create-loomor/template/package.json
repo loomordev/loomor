@@ -1,0 +1,22 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "loomor dev .",
+    "build": "loomor build . && npm run build:css",
+    "build:css": "tailwindcss -i ./apps/app/shared/styles/tailwind.css -o ./dist/css/tailwind.css --minify",
+    "serve": "loomor serve .",
+    "doctor": "loomor doctor ."
+  },
+  "dependencies": {
+    "loomor": "__LOOMOR_DEP__"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/node": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

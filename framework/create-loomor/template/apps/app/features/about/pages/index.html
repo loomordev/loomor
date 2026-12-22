@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>About Loomor — why SSR-first and islands</title>
+  <meta name="description" content="Loomor works with three concepts: page, island and bridge. This page explains the choices behind them and where the project stands today.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-3xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">About</p>
+          <h1 class="text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold leading-tight">Loomor started with one question: what actually needs to be alive?</h1>
+          <p class="mt-3.5 leading-[1.9] text-muted">
+            In most web apps, a large part of the page never changes: headings,
+            copy, header, footer, content cards. Yet all of it is rebuilt in
+            JavaScript so a few buttons can work. Loomor takes that boundary
+            seriously: the page stays HTML, and only islands come alive.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">01</span>
+            <h3 class="mb-2 font-bold">Readable output</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              The server's HTML is what the user sees. If JavaScript arrives late
+              — or not at all — the page is still complete, not an empty shell.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">02</span>
+            <h3 class="mb-2 font-bold">Explicit boundaries</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              Each island owns its state, and shared data has one owner. When a
+              value changes, the place that changed it is known.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">03</span>
+            <h3 class="mb-2 font-bold">A compiler, not a handshake</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              Pages, islands, bridges and even motion are discovered and checked
+              from the tree. What the compiler does not see is not in the output.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Principles</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Three rules that make the rest simple</h2>
+          <ul class="mt-5 flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">One home per value:</b> island-local state stays in the island, shared state lives in a bridge, server data arrives as a snapshot. A value never has two sources of truth.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Nothing hidden:</b> generated files such as <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.loomor/</code> and the entries are built and never committed; the project keeps one source of truth.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Analyzable motion:</b> a timeline is data, so it can be checked before it runs — not after it broke in a browser.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Status</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Where the project stands</h2>
+          <div class="mt-5 flex flex-col gap-3">
+            <div class="rounded-xl border border-line bg-surface px-4 py-3.5">
+              <span class="float-right rounded-full bg-ok/15 px-2 py-0.5 text-[10.5px] font-bold text-ok">Shipped</span>
+              <strong class="block text-[13px] font-bold">SSR, islands, bridges, shared layouts</strong>
+              <span class="text-xs text-dim">Static routes, generated entries, doctor and build from one model.</span>
+            </div>
+            <div class="rounded-xl border border-line bg-surface px-4 py-3.5">
+              <span class="float-right rounded-full bg-ok/15 px-2 py-0.5 text-[10.5px] font-bold text-ok">Shipped</span>
+              <strong class="block text-[13px] font-bold">Motion DSL — phases 1 and 2</strong>
+              <span class="text-xs text-dim">Grammar, IR, SSR markers and WAAPI execution with teardown.</span>
+            </div>
+            <div class="rounded-xl border border-line bg-surface px-4 py-3.5">
+              <span class="float-right rounded-full bg-accent/15 px-2 py-0.5 text-[10.5px] font-bold text-accent">In progress</span>
+              <strong class="block text-[13px] font-bold">Motion accessibility and later phases</strong>
+              <span class="text-xs text-dim">Full respect for <code class="font-mono text-[11px] text-aqua">prefers-reduced-motion</code>, streaming and the sandbox.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-linear-to-br from-accent/15 via-aqua/5 to-transparent p-7 sm:p-9">
+          <div>
+            <h2 class="text-[1.4rem] font-extrabold">The full reference lives outside this project</h2>
+            <p class="mt-1 text-[13.5px] text-muted">Language, runtime, bridges and CLI are documented on the Loomor site.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a class="inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5" href="https://loomor.dev">loomor.dev</a>
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/docs">Quickstart</a>
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/about/team">Meet the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <script type="module" src="/features/about/about.entry.js"></script>
+</body>
+</html>

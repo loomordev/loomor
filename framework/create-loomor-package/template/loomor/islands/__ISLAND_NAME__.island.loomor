@@ -1,0 +1,79 @@
+<Island name="__ISLAND_NAME__">
+  <Template>
+    <!-- The island your package ships. It uses the four things a third-party
+         island is allowed to rely on: props (declared in `defineIsland`), its own
+         state, a cabin from the same package, and a sibling module. -->
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+             data-testid="__PACKAGE_NAME__">
+      <header class="flex items-baseline justify-between gap-3">
+        <h2 class="text-base font-bold text-slate-900">{{ computed.title }}</h2>
+        <span class="rounded-full bg-slate-900 px-2.5 py-1 text-xs font-bold text-white"
+              data-testid="__PACKAGE_NAME__-count">{{ computed.count }}</span>
+      </header>
+
+      <p class="mt-1 text-sm text-slate-600">{{ computed.hint }}</p>
+
+      <div class="mt-4 flex items-center gap-2">
+        <button type="button"
+                data-testid="__PACKAGE_NAME__-bump"
+                aria-label="Add one"
+                @click="handlers.bump()"
+                class="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-bold text-white hover:bg-slate-700">+1</button>
+        <button type="button"
+                data-testid="__PACKAGE_NAME__-reset"
+                aria-label="Reset"
+                @click="handlers.reset()"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">reset</button>
+      </div>
+
+      <div class="mt-4">
+        <Cabin name="__CABIN_NAME__" :label="computed.plural" :items="state.count" />
+      </div>
+    </section>
+  </Template>
+
+  <Script>
+  import { formatCount, pluralize } from '../lib/count.js'
+
+  // SSR-safe on purpose: no bridge, no DOM, no lifecycle. Everything the server
+  // renders is plain JavaScript, so the HTML a crawler receives is the HTML a
+  // visitor sees before hydration.
+  defineIsland({
+    props: ['title', 'noun', 'start'],
+
+    state: { count: 0 },
+
+    computed: {
+      start(c) {
+        const value = Number(c.props.start)
+        return Number.isFinite(value) && value > 0 ? value : 0
+      },
+      count(c) {
+        const value = Number(c.state.count) || 0
+        return formatCount(c.computed.start + value)
+      },
+      noun(c) {
+        return c.props.noun || 'item'
+      },
+      plural(c) {
+        return pluralize(c.computed.count, c.computed.noun)
+      },
+      title(c) {
+        return c.props.title || '__ISLAND_NAME__'
+      },
+      hint(c) {
+        return 'Rendered on the server, hydrated in the browser.'
+      },
+    },
+
+    handlers: {
+      bump(c) {
+        c.state.count = (Number(c.state.count) || 0) + 1
+      },
+      reset(c) {
+        c.state.count = 0
+      },
+    },
+  })
+  </Script>
+</Island>

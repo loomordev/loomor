@@ -1,0 +1,254 @@
+<Island name="SandboxChart" priority="high">
+  <Template>
+    <section class="space-y-6" data-testid="sandbox-chart">
+      <header class="rounded-2xl border border-line bg-surface p-6">
+        <p class="mb-2 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Sandbox</p>
+        <h1 class="text-[clamp(1.6rem,2.8vw,2.2rem)] font-extrabold leading-snug">A third-party canvas chart, sealed in a capsule</h1>
+        <p class="mt-3 max-w-2xl text-[13.5px] leading-[1.9] text-muted">
+          This chart is drawn by a small "library" that owns a canvas and its own
+          render loop. Loomor never reads inside the capsule: the data goes in
+          through <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">:props</code>
+          and comes back as semantic events through <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">io.onOutput</code>.
+          The island still owns every write.
+        </p>
+        <p class="mt-2 max-w-2xl text-xs leading-6 text-dim">
+          Without JavaScript the table below the chart shows the same numbers — the
+          canvas is the server's placeholder, not the page's only content.
+        </p>
+      </header>
+
+      <div class="flex flex-wrap items-center gap-2" data-testid="sandbox-metrics">
+        <button type="button" @click="handlers.setMetric('units')"
+                class="rounded-full px-3.5 py-1.5 text-xs font-bold transition"
+                :class="state.metric === 'units'
+                  ? 'bg-accent text-white shadow-lg shadow-accent/30'
+                  : 'border border-line2 text-muted hover:bg-surface'"
+                :aria-pressed="state.metric === 'units' ? 'true' : 'false'"
+                data-testid="sandbox-metric-units">Units sold</button>
+        <button type="button" @click="handlers.setMetric('revenue')"
+                class="rounded-full px-3.5 py-1.5 text-xs font-bold transition"
+                :class="state.metric === 'revenue'
+                  ? 'bg-accent text-white shadow-lg shadow-accent/30'
+                  : 'border border-line2 text-muted hover:bg-surface'"
+                :aria-pressed="state.metric === 'revenue' ? 'true' : 'false'"
+                data-testid="sandbox-metric-revenue">Revenue</button>
+        <span class="text-xs text-dim">Changing the metric pushes a new input into the capsule.</span>
+      </div>
+
+      <!-- The whole capsule: host, profile and the placeholder the server sends.
+           `:props` is live — a new computed value becomes io.input('props'). -->
+      <Sandbox name="bar-chart" profile="chart" :props="computed.chartInput">
+        <canvas width="720" height="300" role="img" aria-label="Monthly units and revenue chart"></canvas>
+      </Sandbox>
+
+      <div class="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-3 text-xs">
+        <span class="text-muted" data-testid="sandbox-hover">{{ state.hover }}</span>
+        <If cond="state.picked !== ''">
+          <span class="rounded-full bg-accent/15 px-2.5 py-1 font-bold text-accent" data-testid="sandbox-picked">
+            Selected: {{ state.picked }}
+          </span>
+        </If>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+        <table class="w-full text-right text-xs" data-testid="sandbox-values">
+          <thead class="bg-surface2 text-muted">
+            <tr>
+              <th class="px-4 py-2.5 font-bold">Month</th>
+              <th class="px-4 py-2.5 font-bold">Units</th>
+              <th class="px-4 py-2.5 font-bold">Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <For each="state.months" as="row" key="row.month">
+              <tr class="border-t border-line" data-testid="sandbox-row">
+                <td class="px-4 py-2.5 font-semibold text-ink" data-testid="sandbox-row-label">{{ row.month }}</td>
+                <td class="px-4 py-2.5 text-muted" data-testid="sandbox-row-units">{{ row.units }}</td>
+                <td class="px-4 py-2.5 text-muted" data-testid="sandbox-row-revenue">{{ row.revenue.toLocaleString('en-US') }}</td>
+              </tr>
+            </For>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </Template>
+  <Script>
+  defineIsland({
+    // The demo's own data: local state, because nothing else on the site reads it.
+    // A value two islands share would be a bridge instead.
+    state: {
+      metric: 'units',
+      hover: 'Hover a bar to read its value.',
+      picked: '',
+      months: [
+        { month: 'January', units: 320, revenue: 12800000 },
+        { month: 'February', units: 410, revenue: 17200000 },
+        { month: 'March', units: 505, revenue: 21400000 },
+        { month: 'April', units: 468, revenue: 19850000 },
+        { month: 'May', units: 612, revenue: 26900000 },
+        { month: 'June', units: 704, revenue: 31200000 },
+      ],
+    },
+    computed: {
+      // The capsule's whole input in one object, so one binding covers it.
+      chartInput(c) {
+        return { metric: c.state.metric, rows: c.state.months }
+      },
+    },
+    handlers: {
+      setMetric(c, metric) {
+        if (c.state.metric !== metric) c.state.metric = metric
+      },
+    },
+    init(ctx) {
+      const capsule = ctx.sandbox('bar-chart')
+      if (!capsule) return
+
+      // Outputs become island state here — the capsule never writes a bridge.
+      const stopHover = capsule.io.onOutput('hover', (point) => {
+        ctx.state.hover = point
+          ? `${point.month}: ${Number(point.value).toLocaleString('en-US')} ${point.unit}`
+          : 'Hover a bar to read its value.'
+      })
+      const stopPick = capsule.io.onOutput('pick', (point) => {
+        ctx.state.picked = point ? point.month : ''
+      })
+      ctx.onUnmount(() => { stopHover(); stopPick() })
+
+      capsule.mount((root, io) => {
+        const canvas = root.querySelector('canvas')
+        const view = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null
+        if (!canvas || !view) return { dispose() {} }
+
+        const PAD = { top: 24, right: 18, bottom: 42, left: 62 }
+        const COLORS = ['#6366f1', '#22d3ee', '#a855f7', '#34d399', '#f59e0b', '#f472b6']
+        let frame = { metric: 'units', rows: [] }
+        let active = -1
+        let geometry = { slot: 0, bar: 0 }
+
+        const valueOf = (row) => (frame.metric === 'revenue' ? row.revenue : row.units)
+        const unitOf = () => (frame.metric === 'revenue' ? 'USD' : 'units')
+        const format = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 0 })
+
+        function draw(input) {
+          if (input && Array.isArray(input.rows)) {
+            frame = { metric: input.metric === 'revenue' ? 'revenue' : 'units', rows: input.rows }
+          }
+          const width = canvas.width || 720
+          const height = canvas.height || 300
+          const plotW = width - PAD.left - PAD.right
+          const plotH = height - PAD.top - PAD.bottom
+          const max = Math.max(1, ...frame.rows.map(valueOf))
+          const step = Math.pow(10, Math.floor(Math.log10(max))) / 2 || 1
+          const ceiling = Math.max(step, Math.ceil(max / step) * step)
+
+          view.clearRect(0, 0, width, height)
+          view.fillStyle = '#ffffff'
+          view.fillRect(0, 0, width, height)
+          view.font = '11px system-ui, sans-serif'
+          view.textBaseline = 'middle'
+          view.textAlign = 'right'
+
+          for (let tick = 0; tick <= 4; tick++) {
+            const value = (ceiling / 4) * tick
+            const y = PAD.top + plotH - (value / ceiling) * plotH
+            view.strokeStyle = '#e5e7eb'
+            view.beginPath()
+            view.moveTo(PAD.left, y)
+            view.lineTo(width - PAD.right, y)
+            view.stroke()
+            view.fillStyle = '#6b7280'
+            view.fillText(format(value), PAD.left - 8, y)
+          }
+
+          const slot = plotW / Math.max(1, frame.rows.length)
+          const bar = Math.min(56, slot * 0.55)
+          geometry = { slot, bar }
+
+          frame.rows.forEach((row, index) => {
+            const value = valueOf(row)
+            const barH = Math.max(1, (value / ceiling) * plotH)
+            const x = PAD.left + slot * index + (slot - bar) / 2
+            const y = PAD.top + plotH - barH
+
+            view.fillStyle = COLORS[index % COLORS.length]
+            view.fillRect(x, y, bar, barH)
+            if (index === active) {
+              view.strokeStyle = '#111827'
+              view.lineWidth = 2
+              view.strokeRect(x - 1, y - 1, bar + 2, barH + 2)
+            }
+
+            view.fillStyle = '#111827'
+            view.font = 'bold 11px system-ui, sans-serif'
+            view.textAlign = 'center'
+            view.textBaseline = 'bottom'
+            view.fillText(format(value), x + bar / 2, Math.max(PAD.top + 4, y - 6))
+
+            view.fillStyle = '#4b5563'
+            view.font = '10.5px system-ui, sans-serif'
+            view.textBaseline = 'top'
+            view.fillText(row.month.slice(0, 3), x + bar / 2, PAD.top + plotH + 8)
+          })
+        }
+
+        const pointAt = (event) => {
+          if (!geometry.slot) return null
+          const rect = typeof canvas.getBoundingClientRect === 'function'
+            ? canvas.getBoundingClientRect()
+            : { left: 0, width: canvas.width }
+          const scale = rect.width ? canvas.width / rect.width : 1
+          const offset = (Number(event.clientX) - rect.left) * scale - PAD.left
+          const index = Math.floor(offset / geometry.slot)
+          const row = frame.rows[index]
+          if (!row) return null
+          const inside = offset - geometry.slot * index
+          if (inside < (geometry.slot - geometry.bar) / 2 || inside > (geometry.slot + geometry.bar) / 2) return null
+          return { index, row }
+        }
+        const asEvent = ({ row }) => ({ month: row.month, value: valueOf(row), unit: unitOf() })
+
+        const onMove = (event) => {
+          const hit = pointAt(event)
+          const index = hit ? hit.index : -1
+          if (index === active) return
+          active = index
+          draw(frame)
+          io.output('hover', hit ? asEvent(hit) : null)
+        }
+        const onLeave = () => {
+          if (active === -1) return
+          active = -1
+          draw(frame)
+          io.output('hover', null)
+        }
+        const onClick = (event) => {
+          const hit = pointAt(event)
+          io.output('pick', hit ? asEvent(hit) : null)
+        }
+
+        draw(io.getInput('props'))
+        const offInput = io.onInput('props', draw)
+        if (typeof canvas.addEventListener === 'function') {
+          canvas.addEventListener('mousemove', onMove)
+          canvas.addEventListener('mouseleave', onLeave)
+          canvas.addEventListener('click', onClick)
+        }
+
+        // Required teardown: listeners and the canvas live inside the capsule, so
+        // they leave with it.
+        return {
+          dispose() {
+            offInput()
+            if (typeof canvas.removeEventListener === 'function') {
+              canvas.removeEventListener('mousemove', onMove)
+              canvas.removeEventListener('mouseleave', onLeave)
+              canvas.removeEventListener('click', onClick)
+            }
+          },
+        }
+      })
+    },
+  })
+  </Script>
+</Island>

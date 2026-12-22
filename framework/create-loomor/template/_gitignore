@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Framework-generated artifacts — never edit or commit them
+.loomor/
+.loomor-cache/
+*.render.js
+
+# Build output
+dist/

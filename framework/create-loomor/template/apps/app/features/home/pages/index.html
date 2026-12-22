@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Loomor — HTML from the server, interaction in islands</title>
+  <meta name="description" content="Loomor is an SSR-first framework with island architecture: the page is rendered on the server and only the interactive parts hydrate.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <!-- Hero: static HTML plus one island (MotionHero) that owns its timeline. -->
+    <section class="relative overflow-hidden border-b border-line" data-testid="hero">
+      <div class="pointer-events-none absolute -top-56 left-1/2 h-[34rem] w-[72%] -translate-x-1/2 rounded-full bg-accent/25 blur-3xl"></div>
+      <div class="relative mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="grid items-center gap-12 py-16 lg:grid-cols-[1.04fr_.96fr] lg:py-20">
+          <div>
+            <span class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-muted">
+              <i class="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_0_4px] shadow-ok/20"></i>
+              <b class="text-ink">v0.5.0</b> — SSR-first, no manual manifest
+            </span>
+
+            <h1 class="mt-5 text-[clamp(2.05rem,4.3vw,3.25rem)] font-extrabold leading-[1.15] tracking-[-0.03em]">
+              Ship HTML from the server,<br>
+              keep interaction in <em class="bg-linear-to-r from-accent to-aqua bg-clip-text not-italic text-transparent">islands</em>
+            </h1>
+
+            <p class="mt-4 max-w-[35rem] text-[1.02rem] leading-[1.9] text-muted">
+              Loomor renders the whole page on the server and hydrates only the
+              parts that actually respond to a user. The compiler knows every
+              island boundary, every island's state, and the one owner of each
+              piece of shared data — not as a convention, as a rule.
+            </p>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5" href="/docs">Start in 60 seconds</a>
+              <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/features">See what it does</a>
+            </div>
+
+            <div class="mt-5 flex max-w-md items-center gap-2 rounded-xl border border-line bg-surface p-1.5 pl-4">
+              <code class="min-w-0 flex-1 overflow-auto font-mono text-[12.5px] text-ink" dir="ltr">npx create-loomor my-app</code>
+              <div data-loomor-island="CopyButton"
+                   data-loomor-props='{"command":"npx create-loomor my-app"}'></div>
+            </div>
+
+            <p class="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-dim">
+              <span>✓ Pages, islands and bridges are discovered from the tree</span>
+              <span>✓ The compiler writes entries and the manifest</span>
+            </p>
+          </div>
+
+          <div class="lg:max-w-none">
+            <div data-loomor-island="MotionHero"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three concepts. Everything else in the framework is a rule about them. -->
+    <section class="border-b border-line py-16 sm:py-20" id="concepts">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Mental model</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Three concepts. Everything else is a rule.</h2>
+          <p class="mt-3 leading-[1.9] text-muted">
+            To answer "where did this value come from, and what can change it?" you
+            only need these three homes. No source dive required.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-line2">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">01</span>
+            <h3 class="mb-2 font-bold">Page</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              An HTML document, rendered on the server, carrying no runtime by
+              itself. Every <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.html</code>
+              under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">pages/</code> is a route.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-line2">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">02</span>
+            <h3 class="mb-2 font-bold">Island</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              A hydrated boundary with its own state, handlers and lifecycle. Only
+              this part keeps the browser busy; the rest of the page stays plain
+              HTML.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-line2">
+            <span class="mb-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-accent/15 font-mono text-xs font-bold text-accent">03</span>
+            <h3 class="mb-2 font-bold">Bridge</h3>
+            <p class="text-[13.5px] leading-[1.85] text-muted">
+              The single owner of one piece of shared data. Islands read from it
+              and write to it — no prop drilling, no global event bus.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What an island looks like, and what the compiler produces from it. -->
+    <section class="border-b border-line py-16 sm:py-20" id="island">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">One island</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Template, state and handler in one file</h2>
+          <p class="mt-3 text-[13.5px] leading-[1.9] text-muted">
+            The <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">Island</code> and
+            <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">Template</code> tags
+            become the DOM in the browser, and the island's script lives beside
+            them — so the module boundary and the logic boundary are the same line.
+          </p>
+
+          <ul class="mt-5 flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Discovered, not registered:</b> no manifest, no registration list. The file name is the island name.
+            </li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">SSR on the server:</b> the initial markup arrives in the HTML and hydration adopts it instead of rebuilding it.
+            </li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Local state:</b> the count lives in this island. A value another island must see belongs in a bridge.
+            </li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Generated entry:</b> the page asks for <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">/features/home/home.entry.js</code> and Loomor builds it from the manifest.
+            </li>
+          </ul>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+          <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <span class="ml-auto font-mono text-[10.5px] text-slate-400">Counter.island.loomor</span>
+          </div>
+          <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;Island&gt;
+  &lt;Template&gt;
+    &lt;button @click="handlers.increment()"&gt;
+      {{ state.count }}
+    &lt;/button&gt;
+  &lt;/Template&gt;
+
+  &lt;Script&gt;
+  defineIsland({
+    name: 'Counter',
+    state: { count: 0 },
+    handlers: {
+      increment(c) { c.state.count++ },
+    },
+  })
+  &lt;/Script&gt;
+&lt;/Island&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- The island above, actually running on this page. -->
+    <section class="border-b border-line py-16 sm:py-20" id="live">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10" data-testid="counter-demo">
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Try it now</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">This counter is a real island</h2>
+          <p class="mt-3 text-[13.5px] leading-[1.9] text-muted">
+            The initial value is printed in the server's HTML — you can see the
+            same number in "view source". A click wakes only this island; the rest
+            of the page stays plain HTML.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3.5">
+          <div data-loomor-island="Counter"></div>
+          <p class="text-[12.5px] text-dim">
+            The state lives in the island. If the header needed the same number,
+            its home would be
+            <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">apps/app/shared/bridges/</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motion DSL teaser. -->
+    <section class="border-b border-line py-16 sm:py-20" id="motion-teaser">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+        <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+          <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <span class="ml-auto font-mono text-[10.5px] text-slate-400">Motion inside an island</span>
+          </div>
+          <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;Motion target=".panel" when="state.open"&gt;
+  &lt;Sequence&gt;
+    &lt;Animate property="opacity"
+             from="0" to="1" duration="200ms" /&gt;
+    &lt;Animate property="transform.y"
+             from="16px" to="0px" duration="200ms" /&gt;
+  &lt;/Sequence&gt;
+&lt;/Motion&gt;</code></pre>
+        </div>
+
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Motion DSL</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Motion is data the compiler understands</h2>
+          <p class="mt-3 text-[13.5px] leading-[1.9] text-muted">
+            Write the timeline in the template; the compiler resolves every time
+            to an absolute value and attaches that timeline to the target element.
+            There is no callback, no free loop, and no timeline a handler can
+            mutate.
+          </p>
+          <ul class="mt-5 flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Sequence and Parallel:</b> order and concurrency are both compile-time data.
+            </li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Reactive:</b> <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">when="state.open"</code> wires the timeline to state.
+            </li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']">
+              <b class="font-bold text-ink">Complete teardown:</b> removing the island or its subtree cancels the run.
+            </li>
+          </ul>
+          <p class="mt-5">
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-surface" href="/motion">Three live demos on the Motion page</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="grid gap-4 rounded-2xl border border-line bg-linear-to-br from-accent/12 to-transparent p-7 text-center sm:grid-cols-3 sm:text-left">
+          <div><b class="block text-2xl tracking-tight">3</b><span class="text-xs text-muted">concepts to learn: page, island, bridge</span></div>
+          <div><b class="block text-2xl tracking-tight">0</b><span class="text-xs text-muted">manual manifests, registration lists or hand-written entries</span></div>
+          <div><b class="block text-2xl tracking-tight">1</b><span class="text-xs text-muted">compiler that knows the tree and builds the rest</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-linear-to-br from-accent/15 via-aqua/5 to-transparent p-7 sm:p-9">
+          <div>
+            <h2 class="text-[1.4rem] font-extrabold">Ready to build your first project?</h2>
+            <p class="mt-1 text-[13.5px] text-muted">One command, one complete tree, then only pages and islands to write.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a class="inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5" href="/docs">Read the quickstart</a>
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/about">Why Loomor?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <!-- Generated by the compiler from the manifest — there is no hand-written
+       entry file in this project. -->
+  <script type="module" src="/features/home/home.entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<Island name="CopyButton" priority="low">
+  <Template>
+    <button type="button" @click="handlers.copy()"
+            class="shrink-0 rounded-[10px] border bg-surface2 px-3 py-1.5 text-[11.5px] font-bold transition"
+            :class="state.status === 'copied'
+              ? 'border-ok/50 text-ok'
+              : state.status === 'failed'
+                ? 'border-rose2/50 text-rose2'
+                : 'border-line2 text-ink hover:border-accent'"
+            :aria-label="state.status === 'copied' ? 'Copied' : 'Copy command'"
+            data-testid="copy-button">
+      <If cond="state.status === 'copied'">✓ Copied</If>
+      <If cond="state.status === 'failed'">Copy failed</If>
+      <If cond="state.status === 'idle'">Copy</If>
+    </button>
+  </Template>
+  <Script>
+  defineIsland({
+    // `command` is the text the page hands this island. The default only exists so
+    // the island is valid without props: a marker always passes it.
+    props: ['command'],
+    // `idle → copied | failed`: the label only claims what actually happened.
+    state: { status: 'idle' },
+    handlers: {
+      copy(c) {
+        const text = c.props.command || ''
+        const done = () => { c.state.status = 'copied' }
+        const failed = () => { c.state.status = 'failed' }
+        // Clipboard access needs a secure context; localhost counts as one.
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, failed)
+        } else {
+          failed()
+        }
+      },
+    },
+  })
+  </Script>
+</Island>

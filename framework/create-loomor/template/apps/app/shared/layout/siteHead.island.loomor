@@ -1,0 +1,14 @@
+<Island name="siteHead">
+  <Template>
+    <Fragment>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06060f">
+<meta name="generator" content="Loomor">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- `dev` and `serve` compile apps/app/shared/styles/tailwind.css and answer this
+     URL; `npm run build` writes the same file into dist/css/tailwind.css. -->
+<link rel="stylesheet" href="/css/tailwind.css">
+</Fragment>
+  </Template>
+</Island>

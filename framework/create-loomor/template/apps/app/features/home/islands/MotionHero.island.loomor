@@ -1,0 +1,90 @@
+<Island name="MotionHero" priority="high">
+  <Template>
+    <div class="rounded-3xl border border-line bg-linear-to-br from-accent/20 via-aqua/5 to-transparent p-4 shadow-[var(--site-glow)]" data-testid="motion-hero">
+      <div class="flex items-center gap-1.5 px-1 pb-3 pt-0.5">
+        <i class="h-2.5 w-2.5 rounded-full bg-line2"></i>
+        <i class="h-2.5 w-2.5 rounded-full bg-line2"></i>
+        <i class="h-2.5 w-2.5 rounded-full bg-line2"></i>
+        <span class="ml-auto font-mono text-[10.5px] text-dim">index.html</span>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="hv-layer-1 flex items-center gap-3 rounded-xl border border-line bg-page/60 p-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-[13px] text-accent" aria-hidden="true">▤</span>
+          <span class="min-w-0">
+            <b class="block text-[12.5px] font-bold">Page</b>
+            <span class="block truncate text-[11px] text-muted">Full HTML, rendered on the server</span>
+          </span>
+          <code class="ml-auto whitespace-nowrap font-mono text-[10px] text-aqua">page.html</code>
+        </div>
+
+        <div class="hv-layer-2 flex items-center gap-3 rounded-xl border border-line bg-page/60 p-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-[13px] text-accent" aria-hidden="true">◈</span>
+          <span class="min-w-0">
+            <b class="block text-[12.5px] font-bold">Island</b>
+            <span class="block truncate text-[11px] text-muted">Only the interactive part hydrates</span>
+          </span>
+          <code class="ml-auto whitespace-nowrap font-mono text-[10px] text-aqua">Counter.island</code>
+        </div>
+
+        <div class="hv-layer-3 flex items-center gap-3 rounded-xl border border-line bg-page/60 p-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-[13px] text-accent" aria-hidden="true">⇄</span>
+          <span class="min-w-0">
+            <b class="block text-[12.5px] font-bold">Bridge</b>
+            <span class="block truncate text-[11px] text-muted">One owner for shared state</span>
+          </span>
+          <code class="ml-auto whitespace-nowrap font-mono text-[10px] text-aqua">site.bridge.js</code>
+        </div>
+
+        <If cond="state.showBridge">
+          <div class="hv-bridge rounded-xl border border-dashed border-aqua/45 bg-aqua/[0.07] p-3 text-[11.5px] text-muted" data-testid="hero-bridge">
+            bridge snapshot: <code class="font-mono text-[11px] text-aqua">{ "theme": "dark" }</code>
+          </div>
+        </If>
+      </div>
+
+      <div class="mt-3.5 flex items-center justify-between gap-3 border-t border-dashed border-line pt-3">
+        <span class="text-[11px] text-dim">Three layers, one tree — the compiler finds all of them.</span>
+        <button type="button" @click="handlers.toggleBridge()"
+                class="rounded-full border border-line2 px-3 py-1.5 text-[11.5px] font-bold text-ink transition hover:bg-surface"
+                data-testid="hero-toggle">{{ state.showBridge ? 'Hide bridge' : 'Show bridge' }}</button>
+      </div>
+
+      <!-- Motion DSL: the entrance runs at mount (no `when`), so the timeline is
+           data the compiler resolved before the page was sent. The `hv-layer-*`
+           and `hv-bridge` class names are the only targets here — no styling. -->
+      <Motion target=".hv-layer-1" easing="ease-out">
+        <Parallel>
+          <Animate property="opacity" from="0" to="1" duration="420ms" />
+          <Animate property="transform.y" from="16px" to="0px" duration="420ms" />
+        </Parallel>
+      </Motion>
+      <Motion target=".hv-layer-2" easing="ease-out">
+        <Parallel>
+          <Animate property="opacity" from="0" to="1" duration="420ms" delay="90ms" />
+          <Animate property="transform.y" from="16px" to="0px" duration="420ms" delay="90ms" />
+        </Parallel>
+      </Motion>
+      <Motion target=".hv-layer-3" easing="ease-out">
+        <Parallel>
+          <Animate property="opacity" from="0" to="1" duration="420ms" delay="180ms" />
+          <Animate property="transform.y" from="16px" to="0px" duration="420ms" delay="180ms" />
+        </Parallel>
+      </Motion>
+      <Motion target=".hv-bridge" when="state.showBridge" easing="ease-out">
+        <Sequence>
+          <Animate property="opacity" from="0" to="1" duration="220ms" />
+          <Animate property="transform.y" from="-8px" to="0px" duration="220ms" />
+        </Sequence>
+      </Motion>
+    </div>
+  </Template>
+  <Script>
+  defineIsland({
+    state: { showBridge: false },
+    handlers: {
+      toggleBridge(c) { c.state.showBridge = !c.state.showBridge },
+    },
+  })
+  </Script>
+</Island>

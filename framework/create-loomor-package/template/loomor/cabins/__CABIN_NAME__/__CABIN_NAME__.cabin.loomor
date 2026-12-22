@@ -1,0 +1,11 @@
+<Cabin name="__CABIN_NAME__">
+  <Template>
+    <!-- A cabin is a compile-time include: stateless, no script, no
+         lifecycle. The host island owns the value; the cabin only renders it. -->
+    <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"
+         data-testid="__PACKAGE_NAME__-cabin">
+      <span class="text-xs font-medium text-slate-600">{{ label }}</span>
+      <span class="text-xs tabular-nums text-slate-400">{{ items }}</span>
+    </div>
+  </Template>
+</Cabin>

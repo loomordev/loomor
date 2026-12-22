@@ -1,0 +1,41 @@
+<Island name="SiteNav" priority="low">
+  <Template>
+    <div class="relative lg:hidden">
+      <button type="button" @click="handlers.toggle()"
+              class="grid h-9 w-9 place-items-center rounded-xl border border-line bg-surface text-ink"
+              :aria-expanded="state.open ? 'true' : 'false'" aria-label="Site menu"
+              data-testid="menu-button">
+        <If cond="state.open">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-[18px] w-[18px]" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </If>
+        <If cond="state.open === false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-[18px] w-[18px]" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </If>
+      </button>
+
+      <If cond="state.open">
+        <nav class="absolute right-0 top-[calc(100%+14px)] flex w-[min(19rem,calc(100vw-2rem))] flex-col gap-0.5 rounded-2xl border border-line bg-page p-3 shadow-2xl"
+             aria-label="Mobile" data-testid="mobile-panel">
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/" @click="handlers.close()">Home</a>
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/features" @click="handlers.close()">Features</a>
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/motion" @click="handlers.close()">Motion DSL</a>
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/sandbox" @click="handlers.close()">Sandbox</a>
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/docs" @click="handlers.close()">Docs</a>
+          <a class="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface hover:text-ink" href="/about" @click="handlers.close()">About</a>
+          <a class="mt-1.5 inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-4 py-2.5 text-sm font-bold text-white" href="/docs" @click="handlers.close()">Get started</a>
+        </nav>
+      </If>
+    </div>
+  </Template>
+  <Script>
+  defineIsland({
+    // Island-local UI state: whether the drawer is open belongs to this island and
+    // nowhere else. Shared state would be a bridge (apps/app/shared/bridges).
+    state: { open: false },
+    handlers: {
+      toggle(c) { c.state.open = !c.state.open },
+      close(c) { c.state.open = false },
+    },
+  })
+  </Script>
+</Island>

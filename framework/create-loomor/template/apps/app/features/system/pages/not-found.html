@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Page not found — Loomor</title>
+  <meta name="description" content="This route does not exist. Continue from the home page or the docs.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <!-- `loomor dev` serves this page (with status 404) for an unknown URL, because
+         `dev.notFound` defaults to '/system/not-found'. -->
+    <section class="grid min-h-[calc(100vh-18rem)] place-items-center py-16">
+      <div class="mx-auto w-full max-w-6xl px-5 text-center sm:px-6">
+        <div class="mx-auto max-w-xl">
+          <div class="bg-linear-to-r from-accent to-aqua bg-clip-text font-mono text-[clamp(3.4rem,10vw,5.6rem)] font-extrabold leading-none text-transparent">404</div>
+          <h1 class="mt-3 text-[clamp(1.5rem,3vw,2rem)] font-extrabold">This page is not in the project tree</h1>
+          <p class="mt-3.5 leading-[1.9] text-muted">
+            The address you asked for matches no <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.html</code>
+            file under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">pages/</code>.
+            This 404 is an ordinary Loomor page — with the same header, footer and
+            shared layouts.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+            <a class="inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5" href="/">Back home</a>
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/docs">Documentation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <script type="module" src="/features/system/system.entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "name": "loomor",
+  "version": "0.5.1",
+  "description": "SSR-first island-architecture framework for the modern web.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./compiler": {
+      "import": "./dist/compiler/index.js",
+      "types": "./dist/compiler/index.d.ts"
+    },
+    "./runtime": {
+      "import": "./dist/runtime/index.js",
+      "types": "./dist/runtime/index.d.ts"
+    },
+    "./runtime/motion": {
+      "import": "./dist/runtime/motion/index.js",
+      "types": "./dist/runtime/motion/index.d.ts"
+    },
+    "./runtime/sugar": {
+      "import": "./dist/runtime/sugar.js",
+      "types": "./dist/runtime/sugar.d.ts"
+    },
+    "./runtime/*": "./dist/runtime/*.js",
+    "./runtime/*.js": "./dist/runtime/*.js",
+    "./cli": {
+      "import": "./dist/cli/index.js"
+    },
+    "./server/bridgeEvents": {
+      "import": "./dist/cli/bridgeEvents.js",
+      "types": "./dist/cli/bridgeEvents.d.ts"
+    },
+    "./server/bridgeBatch": {
+      "import": "./dist/cli/bridgeBatch.js",
+      "types": "./dist/cli/bridgeBatch.d.ts"
+    },
+    "./server/pageData": {
+      "import": "./dist/cli/pageData.js",
+      "types": "./dist/cli/pageData.d.ts"
+    }
+  },
+  "bin": {
+    "loomor": "./dist/cli/loomor-cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && node scripts/gen-errors.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node ../../tooling/check-docs-fresh.mjs && npm run build && cd ../.. && node --test \"harness/conformance/**/*.test.js\"",
+    "test:conformance": "cd ../.. && node --test \"harness/conformance/**/*.test.js\"",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "keywords": [
+    "loomor",
+    "ssr",
+    "island-architecture",
+    "reactive",
+    "compiler",
+    "web-framework"
+  ],
+  "author": "Loomor Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loomordev/loomor.git",
+    "directory": "framework/loomor"
+  },
+  "bugs": {
+    "url": "https://github.com/loomordev/loomor/issues"
+  },
+  "homepage": "https://github.com/loomordev/loomor#readme",
+  "dependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/generator": "^7.29.8",
+    "@babel/parser": "^7.29.7",
+    "@babel/plugin-transform-typescript": "^7.29.9",
+    "@babel/traverse": "^7.29.10",
+    "@babel/types": "^7.29.7",
+    "@vue/compiler-dom": "^3.4.0",
+    "glob": "^13.0.6"
+  },
+  "devDependencies": {
+    "@types/babel__core": "^7.20.5",
+    "@types/babel__generator": "^7.27.0",
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

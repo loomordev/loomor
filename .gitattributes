@@ -1,0 +1,22 @@
+# Line endings are part of the contract here: the conformance suite compares
+# golden files, doc blocks and rendered output byte-for-byte. A checkout that
+# silently rewrites `\n` to `\r\n` makes those comparisons fail on Windows while
+# they pass on Linux, for reasons that have nothing to do with the change under
+# test. Pin the working tree to LF everywhere; the code is JavaScript, Markdown
+# and JSON, and none of it cares which OS reads it.
+
+* text=auto eol=lf
+
+# Never touch the bytes of these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.zip binary
+*.gz binary

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-loomor-navigation="preserve">
+<head data-loomor-head="siteHead">
+  <title>Motion DSL — Loomor</title>
+  <meta name="description" content="Motion as data: the four Motion, Animate, Sequence and Parallel tags that the compiler turns into a deterministic timeline.">
+</head>
+<body class="bg-page text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl" data-loomor-header="siteHeader"></header>
+
+  <main>
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Motion DSL</p>
+          <h1 class="text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold leading-tight">A motion is data before it is animation</h1>
+          <p class="mt-3.5 leading-[1.9] text-muted">
+            Write the timeline inside an island's template; the compiler resolves
+            the order, delay and duration of every step and attaches the result to
+            the target element. The runtime only executes that data with the Web
+            Animations API — not one line more.
+          </p>
+        </div>
+
+        <div class="mt-9 overflow-hidden rounded-2xl border border-line">
+          <table class="w-full border-collapse text-[12.5px]">
+            <thead class="bg-surface2 text-left text-[11.5px] font-bold text-dim">
+              <tr>
+                <th class="border-b border-line px-4 py-3">Tag</th>
+                <th class="border-b border-line px-4 py-3">Job</th>
+                <th class="border-b border-line px-4 py-3">Key attributes</th>
+              </tr>
+            </thead>
+            <tbody class="text-muted">
+              <tr>
+                <td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">Motion</code></td>
+                <td class="border-b border-line px-4 py-3">One independent timeline with an owner</td>
+                <td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">target</code> (required), <code class="font-mono text-[11.5px] text-aqua">when</code>, <code class="font-mono text-[11.5px] text-aqua">strategy</code></td>
+              </tr>
+              <tr>
+                <td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">Animate</code></td>
+                <td class="border-b border-line px-4 py-3">One atomic step on one property</td>
+                <td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">property</code>, <code class="font-mono text-[11.5px] text-aqua">from</code>, <code class="font-mono text-[11.5px] text-aqua">to</code>, <code class="font-mono text-[11.5px] text-aqua">duration</code></td>
+              </tr>
+              <tr>
+                <td class="border-b border-line px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">Sequence</code></td>
+                <td class="border-b border-line px-4 py-3">Children run one after another</td>
+                <td class="border-b border-line px-4 py-3">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><code class="font-mono text-[11.5px] text-aqua">Parallel</code></td>
+                <td class="px-4 py-3">Children start together</td>
+                <td class="px-4 py-3">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">Live</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Three common patterns, zero animation JavaScript</h2>
+          <p class="mt-3 leading-[1.9] text-muted">
+            Each demo has local state, and each timeline is wired to that state with
+            <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">when</code>.
+            The buttons only change state.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <div data-loomor-island="MotionPlayground"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-16 sm:py-20">
+      <div class="mx-auto grid w-full max-w-6xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <p class="mb-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-aqua">The contract</p>
+          <h2 class="text-[clamp(1.55rem,2.6vw,2.15rem)] font-extrabold leading-snug">Anything the compiler cannot see has no place in Motion</h2>
+          <ul class="mt-5 flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">No callbacks:</b> no <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">onComplete</code>, no free loop, no timeline a handler mutates.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Values are data:</b> <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">from</code>, <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">to</code> and times cannot be bindings.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Simple targets:</b> selectors without combinators — the compiler must find the element without a DOM.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">SSR untouched:</b> the server writes no style; only <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">data-motion</code> is printed on the target.</li>
+            <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Automatic cancel:</b> removing the subtree or destroying the island stops the live timeline.</li>
+          </ul>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+          <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+            <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+            <span class="ml-auto font-mono text-[10.5px] text-slate-400">timeline in an island template</span>
+          </div>
+          <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;Motion target=".panel" when="state.open"
+        easing="ease-out"&gt;
+  &lt;Sequence&gt;
+    &lt;Animate property="opacity"
+             from="0" to="1" duration="180ms" /&gt;
+    &lt;Animate property="transform.y"
+             from="12px" to="0px" duration="220ms" /&gt;
+  &lt;/Sequence&gt;
+&lt;/Motion&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-linear-to-br from-accent/15 via-aqua/5 to-transparent p-7 sm:p-9">
+          <div>
+            <h2 class="text-[1.4rem] font-extrabold">These timelines ship with the project</h2>
+            <p class="mt-1 max-w-2xl text-[13.5px] text-muted">
+              The three demos live in
+              <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">apps/app/features/motion/islands/MotionPlayground.island.loomor</code>
+              — change them freely.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a class="inline-flex items-center justify-center rounded-full bg-linear-to-br from-accent to-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-0.5" href="/docs">Start building</a>
+            <a class="inline-flex items-center justify-center rounded-full border border-line2 px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-surface" href="/features">More features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-linear-to-b from-transparent to-accent/5" data-loomor-footer="siteFooter"></footer>
+
+  <script type="module" src="/features/motion/motion.entry.js"></script>
+</body>
+</html>

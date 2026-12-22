@@ -1,0 +1,29 @@
+{
+  "name": "create-loomor",
+  "version": "0.5.0",
+  "description": "Scaffold a runnable Loomor project — `npx create-loomor my-app`.",
+  "type": "module",
+  "bin": {
+    "create-loomor": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "template/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "cd ../.. && node --test harness/conformance/create-loomor.test.js"
+  },
+  "keywords": [
+    "loomor",
+    "create",
+    "scaffold",
+    "ssr",
+    "island-architecture"
+  ],
+  "author": "Loomor Team",
+  "license": "MIT"
+}

@@ -1,0 +1,227 @@
+<Island name="FeatureExplorer" priority="high">
+  <Template>
+    <div data-testid="feature-explorer">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Loomor features">
+        <button type="button" role="tab" data-testid="tab-render"
+                class="rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition"
+                :class="state.active === 'render' ? 'border-accent/55 bg-linear-to-br from-accent/25 to-aqua/15 text-ink' : 'border-line bg-surface text-muted hover:text-ink'"
+                @click="handlers.select('render')">Rendering</button>
+        <button type="button" role="tab" data-testid="tab-islands"
+                class="rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition"
+                :class="state.active === 'islands' ? 'border-accent/55 bg-linear-to-br from-accent/25 to-aqua/15 text-ink' : 'border-line bg-surface text-muted hover:text-ink'"
+                @click="handlers.select('islands')">Islands</button>
+        <button type="button" role="tab" data-testid="tab-bridges"
+                class="rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition"
+                :class="state.active === 'bridges' ? 'border-accent/55 bg-linear-to-br from-accent/25 to-aqua/15 text-ink' : 'border-line bg-surface text-muted hover:text-ink'"
+                @click="handlers.select('bridges')">Bridges</button>
+        <button type="button" role="tab" data-testid="tab-motion"
+                class="rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition"
+                :class="state.active === 'motion' ? 'border-accent/55 bg-linear-to-br from-accent/25 to-aqua/15 text-ink' : 'border-line bg-surface text-muted hover:text-ink'"
+                @click="handlers.select('motion')">Motion</button>
+        <button type="button" role="tab" data-testid="tab-tooling"
+                class="rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition"
+                :class="state.active === 'tooling' ? 'border-accent/55 bg-linear-to-br from-accent/25 to-aqua/15 text-ink' : 'border-line bg-surface text-muted hover:text-ink'"
+                @click="handlers.select('tooling')">Tooling</button>
+      </div>
+
+      <If cond="state.active === 'render'">
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-2" data-testid="panel-render">
+          <div>
+            <h3 class="mb-2 text-[1.1rem] font-bold">HTML first, JavaScript where it is needed</h3>
+            <p class="mb-3.5 text-[13.5px] leading-[1.9] text-muted">
+              Every page is an HTML document rendered on the server. The response
+              carries the finished markup — no empty shell, no waiting for
+              hydration. The browser sees what it should see in the first payload.
+            </p>
+            <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">One renderer:</b> dev and build both go through the same function, so the static output is what you developed.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Shared header and footer:</b> declared once under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">apps/app/shared/layout/</code>; a page only names the regions.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">The page is yours:</b> tags, meta and document structure stay hand-written; the framework only fills island slots.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">Server rendered</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Shared layouts</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Static routes</span>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+            <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+              <span class="ml-auto font-mono text-[10.5px] text-slate-400">pages/index.html</span>
+            </div>
+            <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;head data-loomor-head="siteHead"&gt;…&lt;/head&gt;
+&lt;body&gt;
+  &lt;header data-loomor-header="siteHeader"&gt;&lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;h1&gt;My page&lt;/h1&gt;
+    &lt;div data-loomor-island="Counter"&gt;&lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;footer data-loomor-footer="siteFooter"&gt;&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+          </div>
+        </div>
+      </If>
+
+      <If cond="state.active === 'islands'">
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-2" data-testid="panel-islands">
+          <div>
+            <h3 class="mb-2 text-[1.1rem] font-bold">An island is the only boundary of interaction</h3>
+            <p class="mb-3.5 text-[13.5px] leading-[1.9] text-muted">
+              Each island keeps its name, state and handlers in one file. The
+              compiler turns that file into SSR markup and a client module, and
+              builds the project entry from the manifest.
+            </p>
+            <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Adopting hydration:</b> the client takes over the server's markup and brings that same DOM to life.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Priority loading:</b> <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">priority</code> on the island says which one arrives first.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">No registry:</b> the file name is the island name; a marker in the page is the whole registration.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">Local state</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Handlers</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Generated entry</span>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+            <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+              <span class="ml-auto font-mono text-[10.5px] text-slate-400">The page names the island</span>
+            </div>
+            <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;div data-loomor-island="Counter"&gt;&lt;/div&gt;
+
+&lt;!-- islands/Counter.island.loomor:
+     &lt;Island name="Counter" priority="high"&gt; --&gt;
+
+&lt;!-- generated entry:
+     /features/home/home.entry.js --&gt;
+&lt;!-- island source:
+     islands/Counter.island.loomor --&gt;</code></pre>
+          </div>
+        </div>
+      </If>
+
+      <If cond="state.active === 'bridges'">
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-2" data-testid="panel-bridges">
+          <div>
+            <h3 class="mb-2 text-[1.1rem] font-bold">A bridge owns shared state</h3>
+            <p class="mb-3.5 text-[13.5px] leading-[1.9] text-muted">
+              When two islands must see the same value, that value lives in one
+              <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">.bridge.js</code>.
+              Templates read from it and handlers write to it; no prop drilling,
+              no global event bus.
+            </p>
+            <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">The home is known:</b> one bridge per entity, one file, under <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">shared/bridges/</code>.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Declared use:</b> an island that reads the bridge lists it in <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">bridges: ['site']</code>.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Server snapshot:</b> the initial value arrives in the HTML, so the first paint matches the server's truth.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">One owner</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Snapshot</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Reactive in templates</span>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+            <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+              <span class="ml-auto font-mono text-[10.5px] text-slate-400">shared/bridges/site.bridge.js</span>
+            </div>
+            <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>import { createBridge } from 'loomor/runtime/Bridge'
+
+export const siteBridge = createBridge('site', {
+  scope: 'page',
+  state: { theme: 'dark' },
+})
+
+// in an island template: bridge.site.theme
+// in that island's handler:
+// c.bridge('site').set({ theme: 'light' })</code></pre>
+          </div>
+        </div>
+      </If>
+
+      <If cond="state.active === 'motion'">
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-2" data-testid="panel-motion">
+          <div>
+            <h3 class="mb-2 text-[1.1rem] font-bold">Motion is part of the language</h3>
+            <p class="mb-3.5 text-[13.5px] leading-[1.9] text-muted">
+              The timeline is written in the template, not in a handler. The
+              compiler resolves every time to an absolute value and attaches the
+              IR to the target; the runtime only executes it with the Web
+              Animations API.
+            </p>
+            <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Analyzable:</b> anything the compiler cannot see has no place in Motion DSL.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">Interruptible:</b> changing <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">when</code>, or removing the island, cancels the live run.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">SSR untouched:</b> the server writes no style; only the timeline data reaches the browser.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">Sequence</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">Parallel</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">WAAPI</span>
+            </div>
+            <p class="mt-4"><a class="inline-flex items-center justify-center rounded-full border border-line2 px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-surface" href="/motion">Live demos</a></p>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+            <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+              <span class="ml-auto font-mono text-[10.5px] text-slate-400">Motion inside a Template</span>
+            </div>
+            <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>&lt;Motion target=".panel" when="state.open"&gt;
+  &lt;Sequence&gt;
+    &lt;Animate property="opacity"
+             from="0" to="1" duration="180ms" /&gt;
+    &lt;Animate property="transform.y"
+             from="12px" to="0px" duration="180ms" /&gt;
+  &lt;/Sequence&gt;
+&lt;/Motion&gt;</code></pre>
+          </div>
+        </div>
+      </If>
+
+      <If cond="state.active === 'tooling'">
+        <div class="mt-7 grid items-start gap-7 lg:grid-cols-2" data-testid="panel-tooling">
+          <div>
+            <h3 class="mb-2 text-[1.1rem] font-bold">The tools test the same contract</h3>
+            <p class="mb-3.5 text-[13.5px] leading-[1.9] text-muted">
+              The commands work on the real tree: <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">doctor</code>
+              finds dead islands, <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">build</code>
+              prerenders the static routes and <code class="rounded border border-line bg-surface2 px-1.5 py-0.5 font-mono text-[11.5px] text-aqua">serve</code>
+              delivers the same pages with ISR and API routes.
+            </p>
+            <ul class="flex flex-col gap-3.5 text-[13.5px] leading-[1.85] text-muted">
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">doctor:</b> checks the scan, wiring, island compilation and data homes.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">build:</b> renders each static route once and writes it; a parameterized route is reported, never invented.</li>
+              <li class="relative pl-6 before:absolute before:left-0.5 before:top-[.6em] before:h-2 before:w-2 before:rounded-full before:bg-linear-to-br before:from-accent before:to-aqua before:content-['']"><b class="font-bold text-ink">serve:</b> SSR, ISR and feature API routes from the same model dev saw.</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-ok/35 bg-page px-2.5 py-1 text-[11px] text-ok">doctor</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">build</span>
+              <span class="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-muted">serve</span>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-[#07081a]">
+            <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i><i class="h-2.5 w-2.5 rounded-full bg-white/15"></i>
+              <span class="ml-auto font-mono text-[10.5px] text-slate-400">terminal</span>
+            </div>
+            <pre class="overflow-auto p-4 text-left font-mono text-[12.5px] leading-[1.75] text-slate-200" dir="ltr"><code>npm run dev      # http://localhost:4400
+npm run doctor   # scan + wiring + compile
+npm run build    # prerender + Tailwind -> dist/
+npm run serve    # SSR + ISR + feature API</code></pre>
+          </div>
+        </div>
+      </If>
+    </div>
+  </Template>
+  <Script>
+  defineIsland({
+    state: { active: 'render' },
+    handlers: {
+      select(c, id) { c.state.active = id },
+    },
+  })
+  </Script>
+</Island>

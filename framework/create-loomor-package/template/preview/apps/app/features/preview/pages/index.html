@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <title>__PACKAGE_NAME__ — preview</title>
+</head>
+<body class="min-h-screen bg-slate-100 p-6 text-slate-900 sm:p-10">
+  <main class="mx-auto max-w-2xl space-y-6">
+    <header class="space-y-1">
+      <h1 class="text-xl font-black">__PACKAGE_NAME__</h1>
+      <p class="text-sm text-slate-600">
+        The island below comes from the package in <code class="rounded bg-white px-1 text-xs">loomor/</code>,
+        mounted by name exactly as a consumer would mount it. Every value you see was
+        rendered on the server first — disable JavaScript and reload: the numbers stay.
+      </p>
+    </header>
+
+    <!-- Two instances, two prop sets: the same island, mounted twice on one page.
+         `data-loomor-props` is the authoring attribute for marker props. -->
+    <div data-loomor-island="__ISLAND_NAME__"
+         data-loomor-props='{"title":"First instance","noun":"item","start":1234}'></div>
+
+    <div data-loomor-island="__ISLAND_NAME__"
+         data-loomor-props='{"title":"Second instance","noun":"line","start":0}'></div>
+
+    <footer class="pt-2 text-xs text-slate-500">
+      Edit <code class="rounded bg-white px-1">loomor/islands/__ISLAND_NAME__.island.loomor</code>;
+      the preview reloads on save.
+    </footer>
+  </main>
+
+  <script type="module" src="/features/preview/preview.entry.js"></script>
+</body>
+</html>

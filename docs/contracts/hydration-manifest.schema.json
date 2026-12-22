@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "loomor/contracts/hydration-manifest.schema.json",
+  "title": "Loomor PageManifest",
+  "description": "Delivered two ways: embedded per page as the JSON payload the SSR pipeline emits, and persisted per project as .loomor/manifest.json (+ .loomor/bridges.json) by scanProject — the file artifact is the tooling's source of truth. This schema describes the PAGE payload shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["page", "mode", "islands"],
+  "properties": {
+    "page": { "type": "string", "description": "route id derived from .html filename" },
+    "mode": { "enum": ["ssr", "csr", "hybrid"], "description": "compiler-decided; runtime MUST read mode only from here" },
+    "islands": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/manifestEntry" } },
+    "bridgeSnapshots": { "type": "object", "description": "Initial state of bridges consumed by this page, serialized for hydration symmetry. Keys are bridge names." },
+    "apiBase": { "type": "string", "description": "Backend origin a page-relative endpoint resolves against; omitted means same-origin. Emitted by islandInjector when the front declares one." },
+    "fronts": {
+      "type": "object",
+      "description": "The project's declared fronts, by name: where a SIBLING front lives, so a cross-front link is absolute on every origin. Omitted for a project that declares no `fronts`, so a single-front page is unchanged.",
+      "additionalProperties": { "$ref": "#/definitions/frontOrigin" }
+    }
+  },
+  "definitions": {
+    "frontOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "description": "Exactly the keys frontMapOf writes for one front. `port` is present only when this checkout resolved one: under --hosted-only a sibling front runs elsewhere, and its loopback port is that deployment's own fact.",
+      "properties": {
+        "origin": { "type": "string", "description": "The front's deployed origin, with no trailing slash — the link target its own pages emit" },
+        "port": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "The front's dev port on loopback, when declared" }
+      }
+    },
+    "manifestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Exactly the keys islandInjector writes. The fuller island record — hydration settings as authored, props schema, budget — lives in .loomor/manifest.json, not in the page payload: props travel in the page's own props script, never duplicated here.",
+      "required": ["name", "id", "priority", "preload", "lazy", "ssr", "entry"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]+$", "description": "island name, PascalCase, matches filename" },
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9]+-[A-Za-z0-9]+-[0-9]+$", "description": "{name}-{page}-{ordinal}, deterministic per SSR pass" },
+        "priority": { "enum": ["high", "medium", "low"], "default": "medium", "description": "hydration scheduling only" },
+        "preload": { "enum": ["immediate", "visible", "interaction", "idle", "manual"], "description": "lazy-load trigger; default 'visible' when lazy=true else 'immediate'" },
+        "lazy": { "type": "boolean", "default": false },
+        "ssr": { "type": "boolean", "default": true },
+        "preserve": { "type": "boolean", "default": false, "description": "physical DOM reuse by id during soft navigation" },
+        "hostOf": { "type": "string", "pattern": "^[A-Za-z0-9]+:[A-Za-z0-9]+$", "description": "'Island:slot' — DOM-nested usage; depth 1 max" },
+        "entry": { "type": "string", "description": "module URL of the island bundle" }
+      }
+    }
+  }
+}
