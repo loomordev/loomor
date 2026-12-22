@@ -17,6 +17,8 @@ Current release: **0.5.1**. Documentation: [loomor.dev](https://loomor.dev).
 - **Compiler-heavy, runtime-light** — the tree declares the app, and `loomor.config.js` answers
   only what a folder cannot.
 - **Type-safe** — `loomor build` writes `.d.ts` declarations for every island and bridge.
+- **AI-friendly** — a strict, small rule set and a model guide in every scaffolded project
+  (`AGENTS.md` + `ai-guide/`), readable with `npx loomor ai-guide`.
 
 ## Quick start
 
@@ -29,12 +31,15 @@ npm install
 npm run dev
 ```
 
-A Loomor project is a tree, not a manifest:
+A Loomor project is a tree, not a manifest. It also carries a model guide:
+`AGENTS.md` and `ai-guide/`.
 
 ```text
 my-app/
 ├── loomor.config.js
 ├── package.json
+├── AGENTS.md
+├── ai-guide/
 └── apps/
     └── app/
         ├── features/      pages, islands, cabins, bridges, services, logic
@@ -46,10 +51,15 @@ Or install the framework in an existing project:
 
 ```bash
 npm install loomor
+npx loomor ai-guide --write
 npx loomor doctor
 npx loomor dev
 npx loomor build . --out dist
 ```
+
+`npx loomor ai-guide` prints the guide entry, `--list` lists the chapters, `--all`
+prints the whole guide, and `--write` installs `AGENTS.md` + `ai-guide/` into an
+existing project.
 
 ## Packages
 
@@ -66,6 +76,7 @@ All three packages are on npm. `create-loomor` writes a project that depends on
 
 - [Learn](https://loomor.dev/learn/) — the tutorial, from the first page to the first island.
 - [Docs](https://loomor.dev/docs/) — the reference.
+- [AI guide](https://loomor.dev/docs/ai-guide/) — how to build Loomor projects with an AI model.
 - [Status](https://loomor.dev/status/) — what release 0.5.1 ships, and what it does not.
 - [Contracts](./docs/contracts/) — the error catalogue, type declarations and LDT grammar.
 

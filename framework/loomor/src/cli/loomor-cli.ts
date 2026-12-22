@@ -91,6 +91,8 @@ if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
 Usage:
   loomor <input.loomor> [options]
   loomor generate [bridge-name]
+  loomor ai-guide [chapter] [--list] [--all]                      # Print the AI guide (default: README.md), list chapters, or print all
+  loomor ai-guide --write [dir] [--force]                         # Install AGENTS.md + ai-guide/ into a project (--force replaces a different copy)
   loomor dev [dir] [--port N] [--front NAME] [--hosted-only]      # Serve the project: manifest routes, SSR, islands
   loomor serve [dir] [--port N] [--cache DIR] [--front NAME] [--hosted-only] # Production: ISR pages + feature API routes
   loomor build [dir] [--out DIR] [--front NAME] [--hosted-only]   # Prerender the manifest's static routes to HTML
@@ -190,6 +192,21 @@ if (args[0] === 'serve') {
     process.once('SIGINT', () => { void shutdown('SIGINT') })
   } catch (error: any) {
     log(`❌ serve failed: ${failureMessage(error)}`, 'red')
+    process.exit(1)
+  }
+}
+
+// `loomor ai-guide [chapter] [--list] [--all]` / `--write [dir] [--force]` — the guide
+// ships in the package (`ai-guide/`); this command prints a chapter or installs
+// `AGENTS.md` + `ai-guide/` into a project. It never reads the network.
+if (args[0] === 'ai-guide') {
+  try {
+    const { runAiGuide, parseAiGuideArgs } = await import('./commands/aiGuide.js')
+    const parsed = parseAiGuideArgs(args.slice(1))
+    const report = runAiGuide(parsed)
+    process.exit(report.healthy ? 0 : 1)
+  } catch (error: any) {
+    log(`❌ ai-guide failed: ${failureMessage(error)}`, 'red')
     process.exit(1)
   }
 }
@@ -378,9 +395,9 @@ const options = {
   verbose: args.includes('--verbose')
 }
 
-// `loomor dev`/`serve`/`build`/`snapshot`/`doctor`/`fronts`/`migrate` are not
-// compile-a-file invocations.
-if (inputFile !== 'dev' && inputFile !== 'serve' && inputFile !== 'build' && inputFile !== 'snapshot' && inputFile !== 'doctor' && inputFile !== 'fronts' && inputFile !== 'pack' && inputFile !== 'migrate') {
+// `loomor dev`/`serve`/`build`/`snapshot`/`doctor`/`fronts`/`pack`/`migrate`/`ai-guide`
+// are not compile-a-file invocations.
+if (inputFile !== 'dev' && inputFile !== 'serve' && inputFile !== 'build' && inputFile !== 'snapshot' && inputFile !== 'doctor' && inputFile !== 'fronts' && inputFile !== 'pack' && inputFile !== 'migrate' && inputFile !== 'ai-guide') {
   compileFile(inputFile, options).catch(error => {
     log(`\n❌ Fatal Error: ${failureMessage(error)}`, 'red')
     process.exit(1)

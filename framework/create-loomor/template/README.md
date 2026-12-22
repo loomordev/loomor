@@ -24,6 +24,18 @@ npm run serve    # production process: SSR + ISR + feature API routes
 npm run doctor   # scan, wiring, island compile and bridge checks
 ```
 
+## Build with an AI model
+
+This project carries its model guide in `ai-guide/` and an `AGENTS.md` entry file at
+the root. Point any coding model at `AGENTS.md`; it reads `ai-guide/README.md` and
+the chapter its task needs.
+
+```sh
+npx loomor ai-guide            # print the guide entry
+npx loomor ai-guide --list     # list the chapters
+npx loomor ai-guide --write    # install or refresh AGENTS.md and ai-guide/
+```
+
 ## Routes
 
 | Route | File |

@@ -24,11 +24,22 @@ there is no Vite plugin, no router file and no `app.js`.
 - 🧩 **Feature-first structure**: pages, islands and bridges live in one feature folder
 - ✅ **Type-safe**: `loomor build` writes `.d.ts` declarations for every island and bridge
 - 📦 **Discoverable**: the tree declares the app, so `loomor.config.js` answers only what a folder cannot
+- 🤖 **AI-friendly**: strict rules, self-naming failures and a model guide in the package (`loomor ai-guide`)
 
 ## 📦 Install
 
 ```bash
 npm install loomor
+```
+
+## 🤖 AI guide
+
+The package ships a model guide in `ai-guide/` (entry: `README.md`). Read or install it from the CLI:
+
+```bash
+npx loomor ai-guide            # print the entry chapter
+npx loomor ai-guide --list     # list the chapters
+npx loomor ai-guide --write    # install AGENTS.md + ai-guide/ into a project
 ```
 
 ## 🚀 Quick start

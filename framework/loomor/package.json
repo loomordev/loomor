@@ -49,6 +49,7 @@
   },
   "files": [
     "dist/",
+    "ai-guide/",
     "README.md",
     "LICENSE.md"
   ],

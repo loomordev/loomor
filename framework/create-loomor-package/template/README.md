@@ -31,6 +31,12 @@ The island is **SSR-safe by construction**: no bridge, no DOM, no lifecycle. The
 server renders the heading, the count and the cabin, so a visitor without JavaScript
 sees the real numbers; the `+1` and `reset` buttons work after hydration.
 
+## AI guide
+
+This package carries its model guide in `ai-guide/` and an `AGENTS.md` entry file at
+the root. Point any coding model at `AGENTS.md`; it reads `ai-guide/README.md` and
+the chapter its task needs. Refresh the copy with `npx loomor ai-guide --write`.
+
 ## Preview
 
 ```bash

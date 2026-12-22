@@ -39,6 +39,8 @@ run real timelines.
 my-app/
 ├── loomor.config.js
 ├── package.json                # dev / build / build:css / serve / doctor
+├── AGENTS.md                   # entry file for AI models
+├── ai-guide/                   # the Loomor model guide (README + chapters)
 └── apps/
     └── app/                    # the one app the scaffold ships
         ├── public/favicon.svg  # the static folder is the front's, never the project's

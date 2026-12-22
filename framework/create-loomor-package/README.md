@@ -14,6 +14,8 @@ npm run preview        # installs preview/ and runs loomor dev on :4455
 ```
 my-island/
   package.json            ← the `loomor` contract (api / islands / cabins / requires)
+  AGENTS.md               ← entry file for AI models
+  ai-guide/               ← the Loomor model guide (README + chapters)
   loomor/
     islands/MyIsland.island.loomor
     cabins/MyIslandFrame/MyIslandFrame.cabin.loomor
