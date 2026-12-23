@@ -9,8 +9,8 @@ npm install
 npm run dev      # http://localhost:4400
 ```
 
-> **The scaffold pins the published range** — `^0.5.1`, the current
-> release. Loomor is at `0.5.1`, so a minor version can break you; pin the exact
+> **The scaffold pins the published range** — `^0.6.0`, the current
+> release. Loomor is at `0.6.0`, so a minor version can break you; pin the exact
 > version when that matters. To run a new project against a build from the Loomor
 > repository instead, pass `--loomor <path to a build or tarball>` (see below).
 > A `file:` directory is linked, not copied, so the checkout needs its own
@@ -110,9 +110,9 @@ Then scaffold from the tarballs (absolute paths, and `--` before the command so
 npm does not consume the scaffolder's own flags):
 
 ```sh
-npx --yes --package "$PWD/temp/release/create-loomor-0.5.1.tgz" -- \
+npx --yes --package "$PWD/temp/release/create-loomor-0.6.0.tgz" -- \
   create-loomor my-app \
-  --loomor "$PWD/temp/release/loomor-0.5.1.tgz" --install
+  --loomor "$PWD/temp/release/loomor-0.6.0.tgz" --install
 
 cd my-app
 npm run doctor

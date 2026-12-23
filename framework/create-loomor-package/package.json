@@ -1,6 +1,6 @@
 {
   "name": "create-loomor-package",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Scaffold a publishable Loomor island package — `npm create loomor-package my-island`.",
   "type": "module",
   "bin": {

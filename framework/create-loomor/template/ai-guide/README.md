@@ -13,8 +13,8 @@ where it lives.
 > the compiler, the validator, a conformance test or a gate, and this guide always says which.
 
 ```
-Guide version:     1.199
-Verified against:  framework package 0.5.1, create-loomor 0.5.1, create-loomor-package 0.5.2, on 2026-12-22
+Guide version:     1.200
+Verified against:  framework package 0.6.0, create-loomor 0.6.0, create-loomor-package 0.6.0, on 2026-12-23
 Status:            release candidate — rules and recipes match the code on that date
 ```
 

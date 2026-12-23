@@ -346,7 +346,7 @@ wrote).
 **A single front declares NOTHING.** With no `fronts` key the project *is* one front: every page
 in `apps/` is served, and `--front` is an error — `this project declares no fronts`. A folder under
 `apps/` is an app when it has `features/` or `shared/`; nothing else is reserved. This is the shape
-`create-loomor` (0.5.1) ships, and the shape to start from:
+`create-loomor` (0.6.0) ships, and the shape to start from:
 
 ```js
 // loomor.config.js — a one-front project, no `fronts` and no `apps` key

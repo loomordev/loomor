@@ -37,7 +37,7 @@ const VERSION = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf8
 const TEXT_EXTENSIONS = new Set(['.json', '.js', '.mjs', '.html', '.css', '.md', '.txt', '.loomor'])
 
 /** The framework version a new package's preview pins when no local build is named. */
-const DEFAULT_LOOMOR_SPEC = '^0.5.1'
+const DEFAULT_LOOMOR_SPEC = '^0.6.0'
 
 const USAGE = `
 create-loomor-package ${VERSION}

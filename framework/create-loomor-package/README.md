@@ -48,7 +48,7 @@ A mock page could not fail that way, which is why this is a Loomor project.
 
 | Flag | Meaning |
 |---|---|
-| `--loomor <spec>` | The framework the PREVIEW depends on: a range, a tarball, or a directory (written as an absolute `file:` spec). Default: the enclosing Loomor checkout when the package is created inside one, otherwise `^0.5.1`. |
+| `--loomor <spec>` | The framework the PREVIEW depends on: a range, a tarball, or a directory (written as an absolute `file:` spec). Default: the enclosing Loomor checkout when the package is created inside one, otherwise `^0.6.0`. |
 | `--install` | Install the preview project right away (otherwise `npm run preview` does it). |
 | `--help`, `--version` | The usual. |
 

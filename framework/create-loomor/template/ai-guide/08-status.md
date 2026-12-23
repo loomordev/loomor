@@ -1680,6 +1680,8 @@ app's home) while a DECLARED `ssr="false"` is the opt-out (11 §2.2). (5) **"Zer
 
 - **1.199 publishes the model guide with the framework and the scaffolds.** `loomor ai-guide` prints the entry chapter by default, one chapter by number or name, `--list`, or `--all`; `--write [dir]` installs `AGENTS.md` and `ai-guide/` into an existing project and refuses a different copy unless `--force`. A scaffolded project or package now carries `AGENTS.md` and `ai-guide/`, and the framework documentation serves the raw chapters plus `llms.txt` and `llms-full.txt`. No framework rule changed. **Verified:** the AI-guide command suite, both scaffolder suites, the guide's claims and containment gates, and the site build. Version **1.199**.
 
+- **1.200 aligns the guide with release 0.6.0.** The verified line names the framework package, `create-loomor` and `create-loomor-package` at 0.6.0, and the anatomy chapter names the same scaffolder version; the `loomor ai-guide` command and the model guide ship in this release. No framework rule changed. **Verified:** the guide's claims and containment gates, the AI-guide command suite, both scaffolder suites and the site build. Version **1.200**.
+
 ## How to settle a status yourself
 
 | Question | Command |

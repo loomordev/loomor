@@ -49,4 +49,4 @@ export {
 // the CLI (`loomor dev` / `loomor build`) is the only host of the pipeline.
 
 // Version
-export const VERSION = '0.5.1'
+export const VERSION = '0.6.0'

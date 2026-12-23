@@ -18,7 +18,7 @@
         browser. HTML first, JavaScript exactly where it earns its keep.
       </p>
       <span class="mt-1 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-muted">
-        <i class="h-1.5 w-1.5 rounded-full bg-ok"></i> v0.5.1
+        <i class="h-1.5 w-1.5 rounded-full bg-ok"></i> v0.6.0
       </span>
     </div>
 
