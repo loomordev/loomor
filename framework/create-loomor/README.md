@@ -83,12 +83,25 @@ output is styled.
 npx create-loomor <dir> [--loomor <spec>] [--install]
 ```
 
+In a terminal, the command asks four questions before it writes any file:
+
+| Question | Default | What it sets |
+|---|---|---|
+| Project name | target folder name | `name` in `package.json`, `loomor.config.js` and `README.md` |
+| App folder under `apps/` | `app` | the app tree, `apps/<folder>/features` and `apps/<folder>/shared` |
+| Dev server port | `4400` | `dev.port` in `loomor.config.js` |
+| Install dependencies now? | yes | runs `npm install` after writing the files |
+
+Press Enter to accept a default. Without a terminal (CI or a pipe) the command
+uses the defaults and does not install.
+
+- `<dir>` is the target folder. Pass `.` to scaffold into the current empty folder.
 - `--loomor <spec>` sets the framework dependency: a version or range, a tarball,
   or a directory. Paths become an absolute `file:` spec, so they are resolved from
   the directory you ran the command in, not from the new project. Without the flag,
   a target inside a Loomor checkout uses that checkout's built `framework/loomor`;
   elsewhere the dependency is the published range.
-- `--install` runs `npm install` in the new project (off by default).
+- `--install` runs `npm install` without asking (off by default).
 - The command refuses a directory that already exists and is not empty.
 
 ## Testing a local build
@@ -110,7 +123,7 @@ Then scaffold from the tarballs (absolute paths, and `--` before the command so
 npm does not consume the scaffolder's own flags):
 
 ```sh
-npx --yes --package "$PWD/temp/release/create-loomor-0.6.0.tgz" -- \
+npx --yes --package "$PWD/temp/release/create-loomor-0.6.1.tgz" -- \
   create-loomor my-app \
   --loomor "$PWD/temp/release/loomor-0.6.0.tgz" --install
 
