@@ -123,7 +123,7 @@ Then scaffold from the tarballs (absolute paths, and `--` before the command so
 npm does not consume the scaffolder's own flags):
 
 ```sh
-npx --yes --package "$PWD/temp/release/create-loomor-0.6.1.tgz" -- \
+npx --yes --package "$PWD/temp/release/create-loomor-0.7.0.tgz" -- \
   create-loomor my-app \
   --loomor "$PWD/temp/release/loomor-0.6.0.tgz" --install
 
