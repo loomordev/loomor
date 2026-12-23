@@ -12,7 +12,7 @@ generates the rest.
 
 ```sh
 npm install
-npm run dev      # http://localhost:4400
+npm run dev      # http://localhost:__PORT__
 ```
 
 Other commands:
@@ -55,7 +55,7 @@ defaults to that route).
 
 ```
 apps/
-└── app/                      # the audience app — pages live in its features/
+└── __APP_FOLDER__/                      # the audience app — pages live in its features/
     ├── features/             # one folder per URL family
     │   ├── home/             # `/` (routing.base) — and only this one page
     │   │   ├── pages/index.html            # /
