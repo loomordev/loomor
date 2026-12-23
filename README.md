@@ -99,7 +99,7 @@ For a model without a browser, read the raw files:
 | Package | Version | What it does |
 |---|---|---|
 | `loomor` | `0.6.0` | the framework: compiler, runtime and CLI |
-| `create-loomor` | `0.7.0` | scaffolds a runnable project — `npx create-loomor my-app` |
+| `create-loomor` | `0.6.1` | scaffolds a runnable project — `npx create-loomor my-app` |
 | `create-loomor-package` | `0.6.0` | scaffolds a publishable island package — `npm create loomor-package my-island` |
 
 All three packages are on npm. `create-loomor` writes a project that depends on
