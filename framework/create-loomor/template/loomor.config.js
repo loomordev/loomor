@@ -20,7 +20,7 @@ export default {
   // served at `/`; a `public/` at the project root is a scan error.
 
   dev: {
-    port: 4400,
+    port: __PORT__,
 
     // Tailwind v4: the CSS file is the configuration. `dev` and `serve`
     // compile it at boot and serve the result at `url`, so an island edit that
